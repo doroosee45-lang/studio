@@ -1,0 +1,65 @@
+
+        /* Configuration Générale */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: #007bff;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Descriptions Élégantes */
+.programme-description-elegant {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    border-left: 4px solid #007bff;
+    padding-left: 20px;
+    margin: 20px 0;
+}
+
+/* Animations */
+.card:hover {
+    transform: translateY(-10px);
+    transition: 0.3s;
+}
+
+section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

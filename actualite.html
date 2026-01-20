@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokomi wapi tv</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="actapp.css">
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-satellite-dish me-2"></i>
+                <span class="brand-text">TOKOMI<span class="highlight"> <b></b>WAPI</span> <b></b>TV</span>
+            </a>
+
+            <!-- Live Badge (visible seulement quand live en cours) -->
+            <div class="live-badge d-none" id="liveBadge">
+                <span class="live-dot"></span>
+                Toko Koma
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about1.html"><i class="fas fa-users me-1"></i>
+                            Qui sommes-nous?</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="programmesDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fas fa-tv me-1"></i>Programmes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-landmark me-2"></i>Politique</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-comments me-2"></i>Débats</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-futbol me-2"></i>Football</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-paint-brush me-2"></i>Culture</a>
+                            </li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-music me-2"></i>Musique</a></li>
+                            <li><a class="dropdown-item" href="page1.html"><i class="fas fa-newspaper me-2"></i>Actualités</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-broadcast-tower me-1"></i>Direct</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-play-circle me-1"></i>Replay</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-rdv" href="login.html"><i class="fas fa-calendar-alt me-1"></i>Prendre
+                            RDV</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Hero Section avec Carousel -->
+<section class="hero-section">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+        </div>
+        
+        <!-- Slides -->
+        <div class="carousel-inner">
+            <!-- Slide 1 - Politique -->
+            <div class="carousel-item active">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/BfQFvR03NTU/mqdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">POLITIQUE</div>
+                        <h1 class="hero-title">Les Grands Débats de l'Année 2026</h1>
+                        <p class="hero-subtitle">Analyse exclusive des enjeux politiques qui façonnent notre avenir</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-play-circle me-2"></i> Voir le débat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Sport -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/JH0HfUP10qs/sddefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">SPORT</div>
+                        <h1 class="hero-title">Championnat National 2026</h1>
+                        <p class="hero-subtitle">Suivez en direct les matchs décisifs de la saison</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-tv me-2"></i> Regarder en direct
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Culture -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                 url('https://i.ytimg.com/vi/AYMIhhVNeMo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA2zeptRMXRt5KD6ZbUv2vBd1wjng');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">CULTURE</div>
+                        <h1 class="hero-title">Festival des Arts Contemporains</h1>
+                        <p class="hero-subtitle">Découvrez les talents émergents de la scène artistique</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-ticket-alt me-2"></i> Réserver maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Musique -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/eU9dcY5IcSg/maxresdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">MUSIQUE</div>
+                        <h1 class="hero-title">Concert Exclusif en Streaming</h1>
+                        <p class="hero-subtitle">Vivez l'expérience musicale depuis chez vous</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-music me-2"></i> Écouter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contrôles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    </div>
+</section>
+
+    <main class="container">
+        <h2 class="section-title">Actualités Récentes</h2>
+        <p class="section-subtitle">Découvrez les dernières nouvelles et analyses sur les sujets les plus importants de l'actualité.</p>
+
+        <!-- Grille d'actualités - TOUTES LES CARTES DE MÊME TAILLE -->
+        <div class="news-grid" id="newsGrid">
+            <!-- Les actualités seront insérées ici via JS -->
+        </div>
+    </main>
+
+    <!-- Modal pour afficher les articles complets -->
+    <div class="modal" id="newsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-meta">
+                    <span id="modalDate"></span>
+                    <span id="modalCategory"></span>
+                    <span id="modalAuthor"></span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="" class="modal-image">
+                <div class="modal-text" id="modalDescription"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Navigation rapide -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Replay</a></li>
+                        <li><a href="login.html"><i class="fas fa-chevron-right me-2"></i>Mon compte</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Plan du site</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope me-3"></i>tokomiwapi@gmail.com</li>
+                        <li><i class="fas fa-phone me-3"></i> +21655550359</li>
+                        <li><i class="fas fa-headset me-3"></i> Support technique</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm mt-3">
+                        <i class="fas fa-comment-dots me-2"></i>Formulaire de contact
+                    </a>
+                </div>
+
+                <!-- Mentions légales -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Mentions légales</a></li>
+                        <li><a href="#"><i class="fas fa-universal-access me-2"></i>Accessibilité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer bottom -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3"></i>
+                        <div>
+                            <div class="brand-text">Tokomi <span class="highlight">Wapi</span>TV</div>
+                            <p class="footer-copyright mb-0">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="language-selector mt-3 mt-md-0">
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option selected>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>العربية</option>
+                        </select>
+                        <button class="btn btn-link btn-sm" id="backToTop" style="color: var(--primary);">
+                            <i class="fas fa-arrow-up me-1"></i>Retour en haut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+    <!-- Custom JavaScript -->
+     <script>
+        // Données des actualités
+        const newsData = [
+            {
+                id: 1,
+                title: "Le Grand Débat sur les Réformes Politiques en Europe",
+                description: "Les leaders européens se réunissent cette semaine pour discuter des réformes politiques majeures qui pourraient redéfinir les relations internationales.",
+                fullDescription: "Les leaders européens se réunissent cette semaine pour discuter des réformes politiques majeures qui pourraient redéfinir les relations internationales. Les experts analysent les implications pour la souveraineté nationale et la coopération transnationale.<br><br>Le sommet, qui se tient à Bruxelles, aborde des questions cruciales telles que la migration, la politique environnementale et la sécurité collective. Les décisions prises lors de cette réunion auront un impact durable sur la structure politique du continent.",
+                date: "06 Janvier 2026",
+                category: "politique",
+                image: "https://i.ytimg.com/vi/sJ_Xk3WHsq0/maxresdefault.jpg",
+                author: "Marie Dubois"
+            },
+            {
+                id: 2,
+                title: "Nouvelles Tendances Musicales 2026 : La Révolution Digitale",
+                description: "L'industrie musicale connaît une transformation radicale avec l'émergence de nouveaux genres et technologies numériques innovantes.",
+                fullDescription: "L'industrie musicale connaît une transformation radicale avec l'émergence de nouveaux genres et technologies. Les artistes indépendants utilisent désormais l'IA pour créer des œuvres innovantes qui défient les catégories traditionnelles.<br><br>Les festivals virtuels attirent des millions de spectateurs, tandis que les NFT musicaux redéfinissent la propriété artistique. Cette année promet d'être un tournant pour la création musicale mondiale.",
+                date: "05 Janvier 2026",
+                category: "culture",
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Jean Martin"
+            },
+            {
+                id: 3,
+                title: "Éducation : Les Défis des Réformes Numériques",
+                description: "L'intégration des technologies avancées dans les systèmes éducatifs soulève des questions cruciales sur l'équité et l'efficacité.",
+                fullDescription: "L'intégration des technologies avancées dans les systèmes éducatifs soulève des questions cruciales sur l'équité et l'efficacité. Les établissements scolaires doivent équilibrer innovation pédagogique et accessibilité pour tous les élèves.<br><br>Les nouvelles plateformes d'apprentissage personnalisé montrent des résultats prometteurs, avec des améliorations notables dans l'engagement des étudiants et les résultats académiques.",
+                date: "04 Janvier 2026",
+                category: "culture",
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Sophie Laurent"
+            },
+            {
+                id: 4,
+                title: "Perspectives Économiques 2026 : Croissance et Incertitudes",
+                description: "Les analystes économiques prévoient une croissance modérée pour 2026, malgré les incertitudes géopolitiques persistantes.",
+                fullDescription: "Les analystes économiques prévoient une croissance modérée pour 2026, malgré les incertitudes géopolitiques persistantes. Les secteurs technologique et énergétique devraient être les moteurs principaux de cette expansion.<br><br>Les marchés émergents présentent des opportunités intéressantes, notamment en Asie du Sud-Est et en Afrique, où la croissance démographique et l'urbanisation rapide créent de nouvelles dynamiques économiques.",
+                date: "03 Janvier 2026",
+                category: "economie",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Thomas Bernard"
+            },
+            {
+                id: 5,
+                title: "L'Intelligence Artificielle Révolutionne la Médecine",
+                description: "Les avancées en intelligence artificielle transforment le diagnostic et le traitement des maladies avec une précision remarquable.",
+                fullDescription: "Les avancées récentes en intelligence artificielle transforment radicalement le diagnostic et le traitement des maladies. Des algorithmes sophistiqués peuvent désormais détecter des pathologies complexes avec une précision surpassant celle des experts humains.<br><br>Les applications cliniques se multiplient, promettant une médecine plus personnalisée et accessible. Par exemple, des systèmes d'IA sont utilisés pour analyser des images médicales, prédire l'évolution des maladies.",
+                date: "02 Janvier 2026",
+                category: "technologie",
+                image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Dr. Camille Leroy"
+            },
+            {
+                id: 6,
+                title: "L'Art Numérique Conquiert les Grandes Institutions",
+                description: "Les musées traditionnels intègrent de plus en plus d'œuvres numériques dans leurs collections permanentes.",
+                fullDescription: "Les musées et galeries traditionnels intègrent de plus en plus d'œuvres numériques et interactives dans leurs collections permanentes, marquant une transformation profonde du paysage artistique contemporain.<br><br>Les artistes numériques contemporains créent des expériences immersives qui interrogent notre relation à la technologie et à la réalité. Des installations utilisant la réalité augmentée, l'intelligence artificielle générative.",
+                date: "01 Janvier 2026",
+                category: "culture",
+                image: "https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Élise Petit"
+            },
+            {
+                id: 7,
+                title: "Innovations dans les Énergies Renouvelables",
+                description: "De nouvelles technologies rendent l'énergie solaire et éolienne plus efficace et abordable que jamais.",
+                fullDescription: "Les avancées technologiques dans le domaine des énergies renouvelables transforment rapidement le paysage énergétique mondial. Les panneaux solaires de nouvelle génération atteignent des niveaux d'efficacité records, tandis que les éoliennes offshore produisent de l'électricité à des coûts compétitifs.<br><br>Ces innovations permettent une transition énergétique plus rapide vers des sources durables, réduisant la dépendance aux combustibles fossiles.",
+                date: "31 Décembre 2025",
+                category: "technologie",
+                image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Marc Dupont"
+            },
+            {
+                id: 8,
+                title: "L'Avenir du Travail après la Pandémie",
+                description: "Le modèle hybride de travail s'impose comme la nouvelle norme dans de nombreuses entreprises.",
+                fullDescription: "La pandémie a accéléré une transformation profonde du monde du travail, avec l'adoption massive du télétravail et des modèles hybrides. Les entreprises réinventent leurs espaces de travail et leurs politiques pour s'adapter à cette nouvelle réalité.<br><br>Cette évolution pose des défis en termes de collaboration, de bien-être des employés et de gestion des équipes à distance, mais offre également de nouvelles opportunités en matière de flexibilité et d'équilibre vie professionnelle-vie personnelle.",
+                date: "30 Décembre 2025",
+                category: "economie",
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&h=450&q=80",
+                author: "Laura Moreau"
+            }
+        ];
+
+        // Références aux éléments DOM
+        const newsGrid = document.getElementById('newsGrid');
+        const modal = document.getElementById('newsModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.getElementById('modalClose');
+        const modalDate = document.getElementById('modalDate');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalAuthor = document.getElementById('modalAuthor');
+
+        // Fonction pour créer une carte d'actualité
+        function createNewsCard(news) {
+            const card = document.createElement('div');
+            card.className = 'news-card';
+            
+            const categoryLabels = {
+                'politique': 'Politique',
+                'economie': 'Économie',
+                'culture': 'Culture',
+                'technologie': 'Technologie'
+            };
+            
+            card.innerHTML = `
+                <div class="news-image">
+                    <img src="${news.image}" alt="${news.title}" loading="lazy">
+                    <div class="news-category">${categoryLabels[news.category] || 'Général'}</div>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">
+                        <i class="far fa-calendar"></i> ${news.date}
+                    </div>
+                    <h3 class="news-title">${news.title}</h3>
+                    <p class="news-excerpt">${news.description}</p>
+                    <div class="news-footer">
+                        <div class="news-author">
+                            <div class="author-avatar">${news.author.charAt(0)}</div>
+                            <div class="author-name">${news.author}</div>
+                        </div>
+                        <button class="btn-read-more" data-id="${news.id}">
+                            Lire la suite <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Fonction pour afficher tous les articles
+        function displayArticles() {
+            newsGrid.innerHTML = '';
+            
+            newsData.forEach(news => {
+                const card = createNewsCard(news);
+                card.dataset.id = news.id;
+                newsGrid.appendChild(card);
+            });
+            
+            // Ajouter des événements aux boutons "Lire la suite"
+            document.querySelectorAll('.btn-read-more').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.currentTarget.dataset.id);
+                    const article = newsData.find(news => news.id === id);
+                    openModal(article);
+                });
+            });
+        }
+
+        // Fonction pour ouvrir le modal
+        function openModal(article) {
+            const categoryLabels = {
+                'politique': 'Politique',
+                'economie': 'Économie',
+                'culture': 'Culture',
+                'technologie': 'Technologie'
+            };
+            
+            modalTitle.textContent = article.title;
+            modalDescription.innerHTML = article.fullDescription;
+            modalImage.src = article.image;
+            modalImage.alt = article.title;
+            modalDate.innerHTML = `<i class="far fa-calendar"></i> ${article.date}`;
+            modalCategory.innerHTML = `<i class="fas fa-tag"></i> ${categoryLabels[article.category] || 'Général'}`;
+            modalAuthor.innerHTML = `<i class="fas fa-user"></i> ${article.author}`;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fonction pour fermer le modal
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fermer le modal
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Initialiser l'affichage des articles
+        displayArticles();
+
+        // Animation au défilement
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer les cartes d'actualités pour l'animation
+        setTimeout(() => {
+            document.querySelectorAll('.news-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        }, 100);
+
+        // Ajout d'un effet de défilement pour la navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Initialisation du carousel avec autoplay
+    document.addEventListener('DOMContentLoaded', function() {
+        const heroCarousel = new bootstrap.Carousel(document.getElementById('heroCarousel'), {
+            interval: 3000,
+            wrap: true,
+            pause: false
+        });
+        
+        // Pause au survol
+        const carouselElement = document.getElementById('heroCarousel');
+        carouselElement.addEventListener('mouseenter', () => {
+            heroCarousel.pause();
+        });
+        
+        carouselElement.addEventListener('mouseleave', () => {
+            heroCarousel.cycle();
+        });
+    });
+     </script>
+</body>
+
+</html>

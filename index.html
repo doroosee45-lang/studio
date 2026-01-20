@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokomi wapi tv</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-satellite-dish me-2"></i>
+                <span class="brand-text">TOKOMI<span class="highlight"> <b></b>WAPI</span> <b></b>TV</span>
+            </a>
+
+            <!-- Live Badge (visible seulement quand live en cours) -->
+            <div class="live-badge d-none" id="liveBadge">
+                <span class="live-dot"></span>
+                Toko Koma
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="apropos.html"><i class="fas fa-users me-1"></i>
+                            Qui sonmme nous?</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="programmesDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fas fa-tv me-1"></i>Programmes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="politique.html"><i class="fas fa-landmark me-2"></i>Politique</a></li>
+                            <li><a class="dropdown-item" href="debat.html"><i class="fas fa-comments me-2"></i>Débats</a></li>
+                            <li><a class="dropdown-item" href="footbal.html"><i class="fas fa-futbol me-2"></i>Football</a></li>
+                            <li><a class="dropdown-item" href="culture.html"><i class="fas fa-paint-brush me-2"></i>Culture</a>
+                            </li>
+                            <li><a class="dropdown-item" href="musique.html"><i class="fas fa-music me-2"></i>Musique</a></li>
+                            <li><a class="dropdown-item" href="actualite.html"><i class="fas fa-newspaper me-2"></i>Actualités</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-broadcast-tower me-1"></i>Direct</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="replay.html"><i class="fas fa-play-circle me-1"></i>Replay</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn-rdv" href="login.html"><i class="fas fa-calendar-alt me-1"></i>Prendre
+                            RDV</a>
+                    </li>
+                </ul>
+
+                <!-- Bouton Regarder en Direct -->
+                <button class="btn btn-live ms-lg-3" id="watchLiveBtn">
+                    <span class="pulse-dot"></span>
+                    <i class="fas fa-play-circle me-2"></i>Regarder en Direct
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Live Banner (apparaît quand live en cours) -->
+   <!-- Hero Section / Slider --><section class="hero-section">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active slide-1">
+                <div class="slide-overlay"></div>
+                <div class="carousel-content">
+                    <div class="container">
+                        <h1 class="carousel-title">Actualité en direct</h1>
+                        <p class="carousel-description">
+                            Suivez le débat des candidats aux élections 2024 avec analyses en temps réel.
+                        </p>
+                        <div class="carousel-info">
+                            <span><i class="fas fa-clock me-1"></i> En cours - 2h42</span>
+                            <span class="ms-3"><i class="fas fa-eye me-1"></i> 45.2K spectateurs</span>
+                        </div>
+                        <div class="mt-4">
+                            <button class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-play me-2"></i>Regarder
+                            </button>
+                            <button class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-share-alt me-2"></i>Partager
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item slide-2">
+                <div class="slide-overlay"></div>
+                <div class="carousel-content">
+                    <div class="container">
+                        <span class="badge upcoming-badge">À VENIR</span>
+                        <h1 class="carousel-title">Accords diplomatiques internationaux</h1>
+                        <p class="carousel-description">
+                            Débat spécial sur l’accord signé entre le Congo et le Rwanda.
+                        </p>
+                        <div class="carousel-info">
+                            <span><i class="fas fa-calendar-alt me-1"></i> Samedi 15 juin · 21h</span>
+                            <span class="ms-3"><i class="fas fa-users me-1"></i> Invités internationaux</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item slide-3">
+                <div class="slide-overlay"></div>
+                <div class="carousel-content">
+                    <div class="container">
+                        <span class="badge highlight-badge">EXCLUSIVITÉ</span>
+                        <h1 class="carousel-title">Les coulisses du pouvoir</h1>
+                        <p class="carousel-description">
+                            Un documentaire inédit avec interviews et archives rares.
+                        </p>
+                        <div class="carousel-info">
+                            <span><i class="fas fa-calendar-alt me-1"></i> Lundi 17 juin · 20h30</span>
+                            <span class="ms-3"><i class="fas fa-star me-1"></i> Nouvelle saison</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+    <!-- Section "À la Une" -->
+   <section class="featured-section py-5">
+  <div class="container">
+    <div class="section-header d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="section-title"><i class="fas fa-fire me-2"></i>À la une</h2>
+        <p class="section-subtitle">Les programmes les plus populaires du moment</p>
+      </div>
+      <div class="category-filter">
+        <button class="btn btn-filter active" data-category="all">Tous</button>
+        <button class="btn btn-filter" data-category="politics">Politique</button>
+        <button class="btn btn-filter" data-category="debates">Débats</button>
+        <button class="btn btn-filter" data-category="football">Football</button>
+        <button class="btn btn-filter" data-category="culture">Culture</button>
+        <button class="btn btn-filter" data-category="music">Musique</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="featuredContent">
+
+      <!-- Politique -->
+      <div class="col-lg-4 col-md-6 featured-card politics">
+        <div class="program-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1xqDfW-a6rEDLIjo34TFeO6s4l_eFrMlQsA&s" alt="Le Grand Débat" class="program-img">
+          <div class="program-content">
+            <h3 class="program-title">Le Grand Débat</h3>
+            <div class="program-meta">
+              <span><i class="fas fa-clock"></i> 2h15</span>
+              <span class="ms-3"><i class="fas fa-eye"></i> 45.2K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Football -->
+      <div class="col-lg-4 col-md-6 featured-card football">
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=80" alt="Documentaire: Histoire du Football" class="program-img">
+          <div class="program-content">
+            <h3 class="program-title">Histoire du Football</h3>
+            <div class="program-meta">
+              <span><i class="fas fa-clock"></i> 1h45</span>
+              <span class="ms-3"><i class="fas fa-eye"></i> 125.8K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Musique -->
+      <div class="col-lg-4 col-md-6 featured-card music">
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80" alt="Concert Stars" class="program-img">
+          <div class="program-content">
+            <h3 class="program-title">Concert: Stars</h3>
+            <div class="program-meta">
+              <span><i class="fas fa-clock"></i> 3h</span>
+              <span class="ms-3"><i class="fas fa-eye"></i> 89.3K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Culture -->
+      <div class="col-lg-4 col-md-6 featured-card culture">
+        <div class="program-card">
+          <img src="https://i.ytimg.com/vi/61gz72-Pgag/maxresdefault.jpg" alt="Culture et Société" class="program-img">
+          <div class="program-content">
+            <h3 class="program-title">Culture et Société</h3>
+            <div class="program-meta">
+              <span><i class="fas fa-clock"></i> 1h30</span>
+              <span class="ms-3"><i class="fas fa-eye"></i> 32.1K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Débats -->
+      <div class="col-lg-4 col-md-6 featured-card debates">
+        <div class="program-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi6g31psZIdpmTBd1I7AylraWAtVKypKHsCg&s" alt="Débat Économique" class="program-img">
+          <div class="program-content">
+            <h3 class="program-title">Débat Économique</h3>
+            <div class="program-meta">
+              <span><i class="fas fa-clock"></i> 2h</span>
+              <span class="ms-3"><i class="fas fa-eye"></i> 41.5K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autre Politique -->
+      <div class="col-lg-4 col-md-6 featured-card politics">
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Les Coulisses du Pouvoir" class="program-img">
+          <div class="program-content">
+            <h3 class="program-title">Les Coulisses du Pouvoir</h3>
+            <div class="program-meta">
+              <span><i class="fas fa-clock"></i> 1h15</span>
+              <span class="ms-3"><i class="fas fa-eye"></i> 28.7K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+    
+    <!-- Section "Prochaines Diffusions" -->
+    
+<section class="upcoming-section py-5">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="section-header text-center mb-5">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-alt me-2"></i>
+                Prochaines diffusions
+            </h2>
+            <p class="section-subtitle">
+                Ne manquez pas les prochains événements en direct
+            </p>
+        </div>
+
+        <!-- Cards -->
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="broadcast-card">
+                    <div class="broadcast-img">
+                        <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620" alt="">
+                        <span class="broadcast-time">Aujourd’hui • 21h00</span>
+                    </div>
+                    <div class="broadcast-body">
+                        <h3>Interview Politique</h3>
+                        <p>Échange exclusif sur les réformes et enjeux actuels.</p>
+                        <div class="broadcast-footer">
+                            <span><i class="fas fa-users"></i> Invités spéciaux</span>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="broadcast-card">
+                    <div class="broadcast-img">
+                        <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68" alt="">
+                        <span class="broadcast-time">Demain • 20h45</span>
+                    </div>
+                    <div class="broadcast-body">
+                        <h3>Documentaire Football</h3>
+                        <p>Retour sur les plus grands moments du football.</p>
+                        <div class="broadcast-footer">
+                            <span><i class="fas fa-futbol"></i> Sport</span>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="broadcast-card">
+                    <div class="broadcast-img">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f" alt="">
+                        <span class="broadcast-time">Vendredi • 22h00</span>
+                    </div>
+                    <div class="broadcast-body">
+                        <h3>Concert Live</h3>
+                        <p>Une soirée musicale exceptionnelle en direct.</p>
+                        <div class="broadcast-footer">
+                            <span><i class="fas fa-music"></i> Musique</span>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="broadcast-card">
+                    <div class="broadcast-img">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64" alt="">
+                        <span class="broadcast-time">Samedi • 19h30</span>
+                    </div>
+                    <div class="broadcast-body">
+                        <h3>Débat Économique</h3>
+                        <p>Analyse des défis économiques actuels.</p>
+                        <div class="broadcast-footer">
+                            <span><i class="fas fa-chart-line"></i> Économie</span>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="broadcast-card">
+                    <div class="broadcast-img">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df" alt="">
+                        <span class="broadcast-time">Dimanche • 18h00</span>
+                    </div>
+                    <div class="broadcast-body">
+                        <h3>Culture & Société</h3>
+                        <p>Regards croisés sur la société moderne.</p>
+                        <div class="broadcast-footer">
+                            <span><i class="fas fa-globe"></i> Culture</span>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="broadcast-card">
+                    <div class="broadcast-img">
+                        <img src="https://images.unsplash.com/photo-1515168833906-d2a3b82b302a" alt="">
+                        <span class="broadcast-time">Lundi • 20h00</span>
+                    </div>
+                    <div class="broadcast-body">
+                        <h3>Émission Spéciale</h3>
+                        <p>Invités, débats et analyses exclusives.</p>
+                        <div class="broadcast-footer">
+                            <span><i class="fas fa-star"></i> Spécial</span>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+    
+    <!-- Section Catégories -->
+   <!-- Section Catégories -->
+<section class="categories-section py-5">
+    <div class="container">
+        <div class="section-header mb-4">
+            <h2 class="section-title"><i class="fas fa-th-large me-2"></i>Explorez par catégorie</h2>
+            <p class="section-subtitle">Découvrez notre contenu organisé par thèmes</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Catégorie Politique -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card politics">
+                    <div class="category-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv2MVP9y3wu9ZzFGmWQGsfVXdEHrGrg3bAaA&s" alt="Politique - Assemblée nationale" class="img-fluid">
+                    </div>
+                    <div class="category-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 class="category-title">Politique</h3>
+                    <p class="category-description">Analyses, débats et actualités politiques</p>
+                    <div class="category-stats">
+                        <span>12 émissions</span>
+                        <span>•</span>
+                        <span>3 en direct cette semaine</span>
+                    </div>
+                    <a href="politique.html" class="category-link">Voir les programmes <i
+                            class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+
+            <!-- Catégorie Débats -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card debates">
+                    <div class="category-image">
+                        <img src="https://i.ytimg.com/vi/rNphhPiSx5I/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCQ07RoIGkpalbpz6UVSZDs994umg" alt="Débats animés en studio" class="img-fluid">
+                    </div>
+                    <div class="category-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="category-title">Débats</h3>
+                    <p class="category-description">Discussions animées sur les grands enjeux</p>
+                    <div class="category-stats">
+                        <span>8 émissions</span>
+                        <span>•</span>
+                        <span>1 en direct aujourd'hui</span>
+                    </div>
+                    <a href="culture.html" class="category-link">Voir les programmes <i
+                            class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+
+            <!-- Catégorie Football -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card football">
+                    <div class="category-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEBh3Wa3s51x8hv6dO_vkYl0Q8UsY6H5G4rA&s" alt="Football - Match en direct" class="img-fluid">
+                    </div>
+                    <div class="category-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3 class="category-title">Football</h3>
+                    <p class="category-description">Matchs, analyses et interviews exclusives</p>
+                    <div class="category-stats">
+                        <span>15 émissions</span>
+                        <span>•</span>
+                        <span>2 matchs en direct ce weekend</span>
+                    </div>
+                    <a href="footbal.html" class="category-link">Voir les programmes <i
+                            class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+
+            <!-- Catégorie Culture -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card culture">
+                    <div class="category-image">
+                        <img src="https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Culture - Arts et spectacles" class="img-fluid">
+                    </div>
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="category-title">Culture</h3>
+                    <p class="category-description">Arts, cinéma, littérature et spectacles</p>
+                    <div class="category-stats">
+                        <span>10 émissions</span>
+                        <span>•</span>
+                        <span>1 documentaire exclusif</span>
+                    </div>
+                    <a href="culture.html" class="category-link">Voir les programmes <i
+                            class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+
+            <!-- Catégorie Musique -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card music">
+                    <div class="category-image">
+                        <img src="https://thumbs.dreamstime.com/b/belle-for%C3%AAt-tropicale-%C3%A0-l-itin%C3%A9raire-am%C3%A9nag%C3%A9-pour-amateurs-de-la-nature-de-ka-d-ang-36703721.jpg" alt="Musique - Concert live" class="img-fluid">
+                    </div>
+                    <div class="category-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 class="category-title">Musique</h3>
+                    <p class="category-description">Concerts, découvertes et interviews d'artistes</p>
+                    <div class="category-stats">
+                        <span>7 émissions</span>
+                        <span>•</span>
+                        <span>Concert en direct samedi</span>
+                    </div>
+                    <a href="musique.html" class="category-link">Voir les programmes <i
+                            class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+
+            <!-- Catégorie Documentaires -->
+            <div class="col-lg-4 col-md-6">
+                <div class="category-card documentaries">
+                    <div class="category-image">
+                        <img src="https://thumbs.dreamstime.com/b/image-conceptuelle-d-une-grande-pierre-sous-forme-de-brai-humain-110748113.jpg" alt="Documentaires - Reportages" class="img-fluid">
+                    </div>
+                    <div class="category-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3 class="category-title">Documentaires</h3>
+                    <p class="category-description">Reportages et investigations exclusives</p>
+                    <div class="category-stats">
+                        <span>9 émissions</span>
+                        <span>•</span>
+                        <span>Nouveau chaque jeudi</span>
+                    </div>
+                    <a href="musique.html" class="category-link">Voir les programmes <i
+                            class="fas fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Informations -->
+<section class="info-section py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Comment regarder -->
+            <div class="col-lg-4">
+                <div class="info-card">
+                    <div class="info-image">
+                        <img src="https://static.vecteezy.com/vite/assets/photo-masthead-375-BoK_p8LG.webp" alt="Multi-appareils de streaming" class="img-fluid">
+                    </div>
+                    <div class="info-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3 class="info-title">Comment regarder</h3>
+                    <p class="info-text">Accédez à nos contenus sur tous vos appareils : PC, smartphone, tablette,
+                        Smart TV et box TV.</p>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check-circle me-2"></i> Aucun abonnement requis</li>
+                        <li><i class="fas fa-check-circle me-2"></i> Compatible avec Chromecast et AirPlay</li>
+                        <li><i class="fas fa-check-circle me-2"></i> Applications disponibles</li>
+                    </ul>
+                    <a href="login.html" class="btn btn-primary mt-3">
+                        <i class="fas fa-arrow-right ms-1"></i>Guide d'utilisations
+                    </a>
+                </div>
+            </div>
+
+            <!-- Devenir invité -->
+            <div class="col-lg-4">
+                <div class="info-card">
+                    <div class="info-image">
+                        <img src="https://www.bigfootdigital.co.uk/wp-content/uploads/2020/07/image-optimisation-scaled.jpg" alt="Studio d'enregistrement" class="img-fluid">
+                    </div>
+                    <div class="info-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3 class="info-title">Devenir invité</h3>
+                    <p class="info-text">Vous souhaitez participer à nos émissions en tant qu'expert ou invité ?</p>
+                    <p class="info-text">Proposez votre sujet ou votre profil à notre équipe de production.</p>
+                    <a href="rendez-vous.html" class="btn btn-primary mt-3">
+                        <i class="fas fa-paper-plane me-2"></i>Proposer une participation
+                    </a>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-lg-4">
+                <div class="info-card">
+                    <div class="info-image">
+                        <img src="https://static.vecteezy.com/vite/assets/photo-masthead-375-BoK_p8LG.webp" alt="Newsletter digitale" class="img-fluid">
+                    </div>
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="info-title">Newsletter</h3>
+                    <p class="info-text">Recevez les programmes de la semaine et les invitations exclusives.</p>
+                    <div class="newsletter-form mt-4">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Votre adresse email">
+                            <button class="btn btn-primary" type="button">S'inscrire</button>
+                        </div>
+                        <div class="form-text mt-2">
+                            <i class="fas fa-shield-alt me-1"></i> Vos données sont protégées. Désabonnez-vous à
+                            tout moment.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <!--actualité-->
+
+    <section class="blog-section">
+        <div class="container">
+
+            <!-- HEADER -->
+            <div class="blog-header">
+                <h2>Nos & Actualité</h2>
+                <p>Découvrez les dernières nouvelles, annonces et événements importants</p>
+            </div>
+
+            <!-- GRID -->
+            <div class="blog-grid">
+
+                <!-- CARD -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://i.ytimg.com/vi/r6jssgIddIM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAT5NCafnLmRiFzPCWxpfgKnimJGQ" alt="Actualité">
+                        <span class="blog-category">Gouvernement </span>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-date">15 Janvier 2026</span>
+                        <h3>Lancement officiel de la nouvelle plateforme</h3>
+                        <p>
+                           La sortie du gouvernement Suminwa 2 a créer beaucoup de problémme au sein de la communauté
+                        </p>
+                        <a href="actualite.html" class="blog-link">Lire la suite →</a>
+                    </div>
+                </article>
+
+                <!-- CARD -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://i.ytimg.com/vi/s6d3M-Zw-ew/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB-FzXpIMa1sC6_CqPSrfVkLUamqw" alt="Formation">
+                        <span class="blog-category">Duscution </span>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-date">25 aout 2025</span>
+                        <h3>Colonel MIMI et Mr Eliezer</h3>
+                        <p>
+                            Un Discussion entre l'honorable Eliezer et madame La colonel mimi
+                        </p>
+                        <a href="actualite.html" class="blog-link">Lire la suite →</a>
+                    </div>
+                </article>
+
+                <!-- CARD -->
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://i.ytimg.com/vi/UfWw4RLRmA8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDck7e-EOb5PaJjhLX1-B0E8aKCnA" alt="Événement">
+                        <span class="blog-category">Pleur</span>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-date">20 août  2025</span>
+                        <h3>Pleur de la population </h3>
+                        <p>
+                            Un moment trés difficile d'où la population a pléurer l'arrestation de l'ancien ministre monsieur mutamba.
+                        </p>
+                        <a href="actualite.html" class="blog-link">Lire la suite →</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Navigation rapide -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Replay</a></li>
+                        <li><a href="login.html"><i class="fas fa-chevron-right me-2"></i>Mon compte</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Plan du site</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope me-3"></i>tokomiwapi@gmail.com</li>
+                        <li><i class="fas fa-phone me-3"></i> +21655550359</li>
+                        <li><i class="fas fa-headset me-3"></i> Support technique</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm mt-3">
+                        <i class="fas fa-comment-dots me-2"></i>Formulaire de contact
+                    </a>
+                </div>
+
+                <!-- Mentions légales -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Mentions légales</a></li>
+                        <li><a href="#"><i class="fas fa-universal-access me-2"></i>Accessibilité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                    <div class="app-download mt-4">
+                        <p class="mb-2">Téléchargez notre app</p>
+                        <div class="d-flex">
+                            <a href="#" class="btn btn-dark btn-sm me-2">
+                                <i class="fab fa-apple me-1"></i> App Store
+                            </a>
+                            <a href="#" class="btn btn-dark btn-sm">
+                                <i class="fab fa-google-play me-1"></i> Play Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Footer bottom -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3"></i>
+                        <div>
+                            <div class="brand-text">Tokomi <span class="highlight">Wapi</span>TV</div>
+                            <p class="footer-copyright mb-0">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="language-selector mt-3 mt-md-0">
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option selected>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>العربية</option>
+                        </select>
+                     <button class="btn btn-link" id="backToTop" aria-label="Retour en haut"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Video.js -->
+    <script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

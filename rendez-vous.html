@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendez-vous TV - TOKOMI </title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #1f0854;
+            --primary-dark: #2a0866;
+            --primary-light: #122990;
+            --secondary: #4d0647;
+            --dark: #111827;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* CONTENEUR PRINCIPAL */
+        .appointment-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* HEADER */
+        .header-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .header-section p {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* STEPS INDICATOR */
+        .steps-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .steps-indicator::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background: rgba(139, 92, 246, 0.2);
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 0.5rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .step-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .step.active .step-label {
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        /* CARDS */
+        .appointment-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            padding: 1.5rem 2rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* FORMS */
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            color: var(--dark);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            background: var(--light);
+            border: 1px solid #D1D5DB;
+            color: var(--dark);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.15);
+            outline: none;
+        }
+
+        /* DATES & TIMES */
+        /* GRID COMPACTE POUR DATES & HORAIRES */
+        .dates-grid,
+        .times-grid {
+            display: grid;
+            gap: 0.6rem;
+            /* moins d'espace entre les cartes */
+            margin-top: 1rem;
+        }
+
+        /* Colonnes plus petites pour les cartes compactes */
+        .dates-grid {
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        }
+
+        .times-grid {
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+        }
+
+        /* CARTES DATE & TIME PETITES */
+        .date-option,
+        .time-option {
+            background: var(--light);
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            /* plus petite */
+            padding: 0.6rem;
+            /* moins d'espace intérieur */
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark);
+            font-size: 0.9rem;
+            /* plus petit texte */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hover effect */
+        .date-option:hover,
+        .time-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Carte sélectionnée */
+        .date-option.selected,
+        .time-option.selected {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+        }
+
+        /* Styles spécifiques aux jours et mois/heures */
+        .date-day,
+        .time-value {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .date-month,
+        .time-label {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        /* PAYMENT OPTIONS */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-option {
+            background: var(--light);
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .payment-option.selected {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+            color: white;
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* SUMMARY BOX */
+        .summary-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* ALERTS */
+        .alert {
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10B981;
+        }
+
+        /* ANIMATION FADE */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .steps-indicator {
+                gap: 1rem;
+            }
+
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .card-body {
+                padding: 1.5rem;
+            }
+
+            .dates-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="appointment-container">
+        <!-- En-tête -->
+        <div class="header-section">
+            <div class="logo">🎬 TOKOMI WAPI TV</div>
+            <h1>Prendre un Rendez-vous</h1>
+            <p>Planifiez votre émission ou consultation avec nos experts TV</p>
+        </div>
+
+        <!-- Étapes -->
+        <div class="steps-indicator">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-label">Date</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">Horaire</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Paiement</div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Carte de rendez-vous -->
+        <div class="appointment-card">
+            <div class="card-header">
+                <h3 class="mb-0" id="stepTitle">Sélectionnez une date</h3>
+            </div>
+
+            <div class="card-body">
+                <!-- Messages -->
+                <div id="messageContainer"></div>
+
+
+
+                <!-- Étape 1: Date -->
+                <div class="form-section active" id="step1Content">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            Type de rendez-vous
+                        </label>
+                        <select class="form-select" id="appointmentType">
+                            <option value="">Sélectionnez un type</option>
+                            <option value="consultation">Consultation production</option>
+                            <option value="interview">Interview TV</option>
+                            <option value="promotion">Promotion d'émission</option>
+                            <option value="technical">Support technique</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-clock"></i>
+                            Durée estimée
+                        </label>
+                        <select class="form-select" id="duration">
+                            <option value="30">30 minutes</option>
+                            <option value="60" selected>1 heure</option>
+                            <option value="90">1 heure 30</option>
+                            <option value="120">2 heures</option>
+                        </select>
+                    </div>
+
+
+
+
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-calendar"></i>
+                            Choisissez une date
+                        </label>
+                        <div class="dates-grid" id="datesGrid">
+                            <!-- Dates générées dynamiquement -->
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <div></div>
+                        <button class="btn btn-primary" onclick="nextStep()">
+                            Suivant <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Étape 2: Horaire -->
+                <div class="form-section" id="step2Content">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i>
+                            Informations personnelles
+                        </label>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" placeholder="Prénom" id="firstName">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" placeholder="Nom" id="lastName">
+                            </div>
+                        </div>
+                        <input type="email" class="form-control mb-3" placeholder="Email" id="email">
+                        <input type="tel" class="form-control" placeholder="Téléphone" id="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-clock"></i>
+                            Choisissez un horaire
+                        </label>
+                        <div class="times-grid" id="timesGrid">
+                            <!-- Horaires générés dynamiquement -->
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline-primary" onclick="prevStep()">
+                            <i class="fas fa-arrow-left me-2"></i> Retour
+                        </button>
+                        <button class="btn btn-primary" onclick="nextStep()">
+                            Suivant <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+
+
+
+
+                <!-- Étape 3: Paiement -->
+                <div class="form-section" id="step3Content">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-credit-card"></i>
+                            Méthode de paiement
+                        </label>
+                        <div class="payment-options">
+                            <div class="payment-option" onclick="selectPayment('card')">
+                                <div class="payment-icon">
+                                    <i class="far fa-credit-card"></i>
+                                </div>
+                                <h5>Carte bancaire</h5>
+                                <p class="text-gray small">Paiement sécurisé</p>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('paypal')">
+                                <div class="payment-icon">
+                                    <i class="fab fa-paypal"></i>
+                                </div>
+                                <h5>PayPal</h5>
+                                <p class="text-gray small">Paiement rapide</p>
+                            </div>
+                            <div class="payment-option" onclick="selectPayment('transfer')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <h5>Virement</h5>
+                                <p class="text-gray small">Banque à banque</p>
+                            </div>
+                        </div>
+                        <input type="hidden" id="paymentMethod">
+                    </div>
+
+
+
+
+                    <div id="cardDetails" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="far fa-credit-card"></i>
+                                Numéro de carte
+                            </label>
+                            <input type="text" class="form-control" placeholder="1234 5678 9012 3456" id="cardNumber">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Date d'expiration</label>
+                                    <input type="text" class="form-control" placeholder="MM/AA" id="cardExpiry">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" class="form-control" placeholder="123" id="cardCVV">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <!-- Résumé -->
+                    <div class="summary-box">
+                        <h5 class="mb-3">Résumé du rendez-vous</h5>
+                        <div class="summary-item">
+                            <span>Type:</span>
+                            <span id="summaryType">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Date:</span>
+                            <span id="summaryDate">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Horaire:</span>
+                            <span id="summaryTime">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Durée:</span>
+                            <span id="summaryDuration">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Client:</span>
+                            <span id="summaryClient">-</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span id="summaryTotal">0 €</span>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-outline-primary" onclick="prevStep()">
+                            <i class="fas fa-arrow-left me-2"></i> Retour
+                        </button>
+                        <button class="btn btn-primary" onclick="processPayment()">
+                            Payer maintenant <i class="fas fa-lock ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Étape 4: Confirmation -->
+                <div class="form-section" id="step4Content">
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-check-circle fa-5x text-success"></i>
+                        </div>
+                        <!-- Dans la section confirmation -->
+                        <div id="confirmationClientName" class="confirmation-client-name"></div>
+
+                        <h3 class="mb-3">Rendez-vous confirmé !</h3>
+                        <p class="text-gray mb-4">
+                            Votre rendez-vous a été planifié avec succès.
+                            Vous recevrez un email de confirmation avec tous les détails.
+                        </p>
+
+                        <div class="summary-box mb-4">
+                            <h5 class="mb-3">Détails du rendez-vous</h5>
+                            <div class="summary-item">
+                                <span>Référence:</span>
+                                <span id="confirmationRef">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Date & Heure:</span>
+                                <span id="confirmationDateTime">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Type:</span>
+                                <span id="confirmationType">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Durée:</span>
+                                <span id="confirmationDuration">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Lieu:</span>
+                                <span>Studio Tokomi wapi tv -Kinshasa </span>
+                            </div>
+                              <!-- nom -->
+                            <div id="invoiceClientName" class="invoice-client-name"></div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button class="btn btn-primary me-2" onclick="printConfirmation()">
+                                <i class="fas fa-print me-2"></i> Imprimer
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="newAppointment()">
+                                <i class="fas fa-plus me-2"></i> Nouveau rendez-vous
+                            </button>
+                            <button class="btn btn-success mt-3" onclick="goToHome()">
+                                <i class="fas fa-check me-2"></i> OK
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Variables globales
+        let currentStep = 1;
+        let appointmentData = {
+            type: '',
+            date: '',
+            time: '',
+            duration: '60',
+            client: {
+                firstName: '',
+                lastName: '',
+                email: '',
+                phone: ''
+            },
+            payment: {
+                method: '',
+                amount: 0
+            },
+            reference: ''
+        };
+
+        // Prix par type de rendez-vous
+        const prices = {
+            consultation: 150,
+            interview: 200,
+            promotion: 250,
+            technical: 100,
+            other: 150
+        };
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function () {
+            generateDates(); // Génère les dates disponibles
+            generateTimes(); // Génère les horaires disponibles
+            updateSummary(); // Met à jour le résumé initial
+        });
+
+        // Générer les dates disponibles (7 prochains jours)
+        function generateDates() {
+            const datesGrid = document.getElementById('datesGrid');
+            datesGrid.innerHTML = '';
+
+            const today = new Date();
+            const days = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+            const months = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
+
+            for (let i = 1; i <= 7; i++) {
+                const date = new Date();
+                date.setDate(today.getDate() + i);
+
+                const dateOption = document.createElement('div');
+                dateOption.className = 'date-option';
+                dateOption.innerHTML = `
+                <div class="date-day">${date.getDate()}</div>
+                <div class="date-month">${months[date.getMonth()]}</div>
+                <div class="small">${days[date.getDay()]}</div>
+            `;
+
+                dateOption.addEventListener('click', function () {
+                    // Désélectionner toutes les dates
+                    document.querySelectorAll('.date-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+
+                    // Sélectionner cette date
+                    this.classList.add('selected');
+
+                    // Formater la date
+                    const formattedDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+                    appointmentData.date = formattedDate;
+                    updateSummary(); // Met à jour le résumé avec la nouvelle date
+                });
+
+                datesGrid.appendChild(dateOption);
+            }
+        }
+
+        // Générer les horaires disponibles
+        function generateTimes() {
+            const timesGrid = document.getElementById('timesGrid');
+            timesGrid.innerHTML = '';
+
+            const startHour = 9; // Début à 9h
+            const endHour = 18; // Fin à 18h
+
+            for (let hour = startHour; hour < endHour; hour++) {
+                // Créer des créneaux toutes les 30 minutes
+                for (let minute of ['00', '30']) {
+                    const time = `${hour.toString().padStart(2, '0')}:${minute}`;
+
+                    const timeOption = document.createElement('div');
+                    timeOption.className = 'time-option';
+                    timeOption.textContent = time;
+
+                    timeOption.addEventListener('click', function () {
+                        // Désélectionner tous les horaires
+                        document.querySelectorAll('.time-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+
+                        // Sélectionner cet horaire
+                        this.classList.add('selected');
+
+                        appointmentData.time = time;
+                        updateSummary(); // Met à jour le résumé avec le nouvel horaire
+                    });
+
+                    timesGrid.appendChild(timeOption);
+                }
+            }
+        }
+
+        // Navigation entre les étapes
+        function nextStep() {
+            // Validation selon l'étape actuelle
+            if (!validateCurrentStep()) {
+                return; // Arrête si la validation échoue
+            }
+
+            // Passer à l'étape suivante
+            currentStep++;
+
+            // Mettre à jour l'affichage
+            updateSteps();
+            updateStepContent();
+
+            // Mettre à jour le résumé
+            updateSummary();
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--; // Revenir à l'étape précédente
+                updateSteps();
+                updateStepContent();
+            }
+        }
+
+        // Mettre à jour les indicateurs d'étapes
+        function updateSteps() {
+            for (let i = 1; i <= 4; i++) {
+                const step = document.getElementById(`step${i}`);
+                if (i === currentStep) {
+                    step.classList.add('active'); // Active l'étape courante
+                } else {
+                    step.classList.remove('active'); // Désactive les autres
+                }
+            }
+
+            // Mettre à jour le titre
+            const titles = [
+                'Sélectionnez une date',
+                'Choisissez un horaire',
+                'Finalisez le paiement',
+                'Confirmation'
+            ];
+            document.getElementById('stepTitle').textContent = titles[currentStep - 1];
+        }
+
+        // Mettre à jour le contenu des étapes
+        function updateStepContent() {
+            for (let i = 1; i <= 4; i++) {
+                const content = document.getElementById(`step${i}Content`);
+                if (i === currentStep) {
+                    content.classList.add('active'); // Affiche le contenu de l'étape courante
+                } else {
+                    content.classList.remove('active'); // Cache les autres contenus
+                }
+            }
+        }
+
+        // Validation de l'étape actuelle
+        function validateCurrentStep() {
+            switch (currentStep) {
+                case 1:
+                    // Validation étape 1 : Type et date
+                    if (!appointmentData.type) {
+                        showMessage('Veuillez sélectionner un type de rendez-vous', 'danger');
+                        return false;
+                    }
+                    if (!appointmentData.date) {
+                        showMessage('Veuillez sélectionner une date', 'danger');
+                        return false;
+                    }
+                    return true;
+
+                case 2:
+                    // Validation étape 2 : Informations client et horaire
+                    const firstName = document.getElementById('firstName').value;
+                    const lastName = document.getElementById('lastName').value;
+                    const email = document.getElementById('email').value;
+                    const phone = document.getElementById('phone').value;
+
+                    if (!firstName || !lastName) {
+                        showMessage('Veuillez saisir votre nom et prénom', 'danger');
+                        return false;
+                    }
+
+                    if (!email || !validateEmail(email)) {
+                        showMessage('Veuillez saisir un email valide', 'danger');
+                        return false;
+                    }
+
+                    if (!phone) {
+                        showMessage('Veuillez saisir votre numéro de téléphone', 'danger');
+                        return false;
+                    }
+
+                    // Sauvegarder les données client
+                    appointmentData.client = {
+                        firstName: firstName,
+                        lastName: lastName,
+                        email: email,
+                        phone: phone
+                    };
+
+                    if (!appointmentData.time) {
+                        showMessage('Veuillez sélectionner un horaire', 'danger');
+                        return false;
+                    }
+
+                    return true;
+
+                case 3:
+                    // Validation étape 3 : Paiement
+                    if (!appointmentData.payment.method) {
+                        showMessage('Veuillez sélectionner une méthode de paiement', 'danger');
+                        return false;
+                    }
+
+                    if (appointmentData.payment.method === 'card') {
+                        const cardNumber = document.getElementById('cardNumber').value;
+                        const cardExpiry = document.getElementById('cardExpiry').value;
+                        const cardCVV = document.getElementById('cardCVV').value;
+
+                        if (!cardNumber || !cardExpiry || !cardCVV) {
+                            showMessage('Veuillez compléter les informations de carte', 'danger');
+                            return false;
+                        }
+                    }
+
+                    return true;
+
+                default:
+                    return true;
+            }
+        }
+
+        // Sélectionner un type de rendez-vous
+        document.getElementById('appointmentType').addEventListener('change', function () {
+            appointmentData.type = this.value;
+            updateSummary(); // Met à jour le résumé avec le nouveau type
+        });
+
+        document.getElementById('duration').addEventListener('change', function () {
+            appointmentData.duration = this.value;
+            updateSummary(); // Met à jour le résumé avec la nouvelle durée
+        });
+
+        // Sélectionner une méthode de paiement
+        function selectPayment(method) {
+            appointmentData.payment.method = method;
+
+            // Mettre à jour l'affichage
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+
+            // Afficher/masquer les détails de carte
+            const cardDetails = document.getElementById('cardDetails');
+            cardDetails.style.display = method === 'card' ? 'block' : 'none';
+
+            updateSummary(); // Met à jour le résumé avec la méthode de paiement
+        }
+
+        // Mettre à jour le résumé
+        function updateSummary() {
+            // Type de rendez-vous
+            const typeNames = {
+                consultation: 'Consultation',
+                interview: 'Interview',
+                promotion: 'Promotion',
+                technical: 'Support technique',
+                other: 'Autre'
+            };
+
+            document.getElementById('summaryType').textContent =
+                appointmentData.type ? typeNames[appointmentData.type] : '-';
+
+            // Date
+            document.getElementById('summaryDate').textContent =
+                appointmentData.date || '-';
+
+            // Horaire
+            document.getElementById('summaryTime').textContent =
+                appointmentData.time || '-';
+
+            // Durée
+            document.getElementById('summaryDuration').textContent =
+                appointmentData.duration ? `${appointmentData.duration} min` : '-';
+
+            // Client
+            const client = appointmentData.client;
+            document.getElementById('summaryClient').textContent =
+                client.firstName ? `${client.firstName} ${client.lastName}` : '-';
+
+            // Total
+            const price = appointmentData.type ? prices[appointmentData.type] || 0 : 0;
+            appointmentData.payment.amount = price;
+            document.getElementById('summaryTotal').textContent = `${price} €`;
+        }
+
+        // Traiter le paiement
+        function processPayment() {
+            if (!validateCurrentStep()) {
+                return; // Arrête si la validation échoue
+            }
+
+            // Simuler un traitement de paiement
+            showMessage('Traitement du paiement en cours...', 'info');
+
+            setTimeout(() => {
+                // Générer une référence unique
+                appointmentData.reference = 'RDV-' + Date.now().toString().slice(-8);
+
+                // Passer à l'étape de confirmation
+                currentStep = 4;
+                updateSteps();
+                updateStepContent();
+
+                // Remplir les détails de confirmation avec le nom et prénom
+                document.getElementById('confirmationRef').textContent = appointmentData.reference;
+                document.getElementById('confirmationDateTime').textContent =
+                    `${appointmentData.date} à ${appointmentData.time}`;
+                document.getElementById('confirmationType').textContent =
+                    document.getElementById('summaryType').textContent;
+                document.getElementById('confirmationDuration').textContent =
+                    `${appointmentData.duration} minutes`;
+
+                // AJOUT : Afficher le nom et prénom sur la facture de confirmation
+                document.getElementById('confirmationClientName').textContent =
+                    `${appointmentData.client.firstName} ${appointmentData.client.lastName}`;
+
+                // AJOUT : Afficher le nom et prénom dans la section résumé de la facture
+                document.getElementById('invoiceClientName').textContent =
+                    `${appointmentData.client.firstName} ${appointmentData.client.lastName}`;
+
+                // Afficher message de succès
+                showMessage('Paiement traité avec succès !', 'success');
+
+                // Envoyer un email de confirmation (simulation)
+                sendConfirmationEmail();
+
+            }, 2000); // Délai de simulation de 2 secondes
+        }
+
+        // Envoyer un email de confirmation
+        function sendConfirmationEmail() {
+            // Simulation d'envoi d'email avec les données du client
+            const emailData = {
+                to: appointmentData.client.email,
+                subject: 'Confirmation de rendez-vous',
+                body: `Bonjour ${appointmentData.client.firstName},\n\nVotre rendez-vous a été confirmé.\n\nRéférence: ${appointmentData.reference}\nDate: ${appointmentData.date}\nHeure: ${appointmentData.time}\n\nMerci pour votre confiance.`
+            };
+            console.log('Email de confirmation envoyé à:', emailData);
+        }
+
+        // Imprimer la confirmation
+        function printConfirmation() {
+            // AJOUT : Mettre à jour le nom sur la facture avant impression
+            const invoiceName = document.querySelector('.invoice-client-name');
+            if (invoiceName) {
+                invoiceName.textContent = `${appointmentData.client.firstName} ${appointmentData.client.lastName}`;
+            }
+            window.print(); // Ouvre la boîte de dialogue d'impression
+        }
+
+        // Nouveau rendez-vous
+        function newAppointment() {
+            // Réinitialiser les données
+            appointmentData = {
+                type: '',
+                date: '',
+                time: '',
+                duration: '60',
+                client: {
+                    firstName: '',
+                    lastName: '',
+                    email: '',
+                    phone: ''
+                },
+                payment: {
+                    method: '',
+                    amount: 0
+                },
+                reference: ''
+            };
+
+            // Réinitialiser le formulaire
+            document.getElementById('appointmentType').value = '';
+            document.getElementById('duration').value = '60';
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+
+            // Désélectionner les options
+            document.querySelectorAll('.date-option, .time-option, .payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Masquer les détails de carte
+            document.getElementById('cardDetails').style.display = 'none';
+
+            // Retourner à l'étape 1
+            currentStep = 1;
+            updateSteps();
+            updateStepContent();
+            updateSummary();
+
+            showMessage('Prêt pour un nouveau rendez-vous !', 'info');
+        }
+
+        // Valider l'email
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email); // Retourne true si l'email est valide
+        }
+
+        // Afficher un message
+        function showMessage(text, type = 'info') {
+            const container = document.getElementById('messageContainer');
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+            <div class="d-flex align-items-center">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'danger' ? 'exclamation-circle' : 'info-circle'} me-3"></i>
+                <div>${text}</div>
+                <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+
+            container.appendChild(alert);
+
+            // Auto-dismiss après 5 secondes
+            setTimeout(() => {
+                if (alert.parentNode) {
+                    alert.classList.remove('show');
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        function goToHome() {
+            alert("Merci ! Redirection vers la page d'accueil...");
+            setTimeout(() => {
+                window.location.replace("index.html"); // Redirige vers la page d'accueil
+            }, 800); // Délai de 0.8 secondes
+        }
+    </script>
+</body>
+
+</html>

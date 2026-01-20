@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Politique | Tokomi wapi Tv</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="programme.css">
+    <link rel="stylesheet" href="style.css">
+ 
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-landmark"></i> Tokomi Wapi Tv</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#emissions"><i class="fas fa-broadcast-tower me-1"></i>Émissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#animateurs"><i class="fas fa-users me-1"></i>Animateurs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#agenda"><i class="fas fa-calendar-alt me-1"></i>Agenda</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Politique -->
+    <!-- Hero Section avec Carousel -->
+<section class="hero-section">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+        </div>
+        
+        <!-- Slides -->
+        <div class="carousel-inner">
+            <!-- Slide 1 - Politique -->
+            <div class="carousel-item active">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/BfQFvR03NTU/mqdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">POLITIQUE</div>
+                        <h1 class="hero-title">Les Grands Débats de l'Année 2026</h1>
+                        <p class="hero-subtitle">Analyse exclusive des enjeux politiques qui façonnent notre avenir</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-play-circle me-2"></i> Voir le débat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Sport -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/JH0HfUP10qs/sddefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">SPORT</div>
+                        <h1 class="hero-title">Championnat National 2026</h1>
+                        <p class="hero-subtitle">Suivez en direct les matchs décisifs de la saison</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-tv me-2"></i> Regarder en direct
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Culture -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                 url('https://i.ytimg.com/vi/AYMIhhVNeMo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA2zeptRMXRt5KD6ZbUv2vBd1wjng');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">CULTURE</div>
+                        <h1 class="hero-title">Festival des Arts Contemporains</h1>
+                        <p class="hero-subtitle">Découvrez les talents émergents de la scène artistique</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-ticket-alt me-2"></i> Réserver maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Musique -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/eU9dcY5IcSg/maxresdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">MUSIQUE</div>
+                        <h1 class="hero-title">Concert Exclusif en Streaming</h1>
+                        <p class="hero-subtitle">Vivez l'expérience musicale depuis chez vous</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-music me-2"></i> Écouter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contrôles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    </div>
+</section>
+
+
+
+
+    <!-- Programme Principal -->
+    <div class="container">
+        <section id="emissions" class="programme-principal">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Nos Rendez-vous Footbal</h2>
+                <p class="text-muted">L'Âge d'Or du Zaïre (Années 1970) <br>La période entre 1967 et 1974 est considérée
+                    comme l'âge d'or du football congolais.</p>
+            </div>
+            <div class="row g-4">
+
+
+
+                <!-- Émission 1 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://img.over-blog-kiwi.com/0/93/15/04/20190907/ob_93a6ef_lobilo-et-la-coupe.PNG"
+                                class="programme-img" alt="Forum Culurel">
+                            <span class="programme-category"><i class="fas fa-microphone me-1"></i> Histoire</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">CAN 1968 et 1974 </h3>
+                            <p class="programme-description-elegant">
+                                L'équipe, d'abord sous le nom de République du Congo, puis sous celui du Zaïre, remporte
+                                ses deux titres de champion d'Afrique. La victoire de 1974, notamment grâce
+                                aux neuf buts record de Mulamba Ndaye, reste gravée dans les mémoires.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>14h00-15h30</div>
+                                <div class="programme-host">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/NTAMBWE_MPOSHI_CHARMANT_ELIEZER.jpg"
+                                        class="host-avatar" alt="Animateur">
+                                    <span>Son Excellence eliezer Tambwe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Émission 2 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTctQGsWU1ccWrZsGLx_hT6SWL58azm91C7ug&s"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Coupe du monde</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Coupe du Monde 1974</h3>
+                            <p class="programme-description-elegant">
+
+                                Le Zaïre devient la première nation d'Afrique subsaharienne à participer à une phase
+                                finale de Coupe du Monde, en Allemagne de l'Ouest. Malheureusement, cette aventure fut
+                                ternie par des
+                                problèmes de primes non versées et des menaces, résultant en trois défaites, dont un
+                                revers mémorable 9-0 contre la Yougoslavie.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>15h40 - 16h40</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Émission 3 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-xb6zm_UHub01Jh6LETFL020-5zZcDz_RSA&s"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Zaîre</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">L'Époque Post-Zaïre (RDC)</h3>
+                            <p class="programme-description-elegant">
+                                Après cette période faste, le football congolais a connu une relative stagnation au
+                                niveau international, mais les clubs locaux ont continué de briller.
+                            </p>
+
+
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>17h00 - 18h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Émission 4 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://www.congoquotidien.com/wp-content/uploads/2024/11/172-leopards-rdc-football-europefile-1200x900.jpeg"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Equipe </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant"> Émission sur l'équipe nationale</h3>
+                            <p class="programme-description-elegant"> C'est le cri de ralliement de toute une nation.
+                                Cette émission suit pas à pas le parcours de nos Léopards, de Kinshasa aux grandes
+                                arènes internationales. Analyses tactiques, coulisses de la sélection,
+                                et interviews intimes avec les joueurs qui portent l'espoir de revoir la RDC briller au
+                                sommet du football mondial en 2026.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>18h00 - 19h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Émission 5-->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcf5P8k-5vWHfk3W7A9R__npmjGlB9R-RKIA&s"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Etoile</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant"> Congo 74 : Une Étoile Éternelle" (Histoire et
+                                Patrimoine)</h3>
+                            <p class="programme-description-elegant"> Un voyage dans le temps, à l'époque glorieuse du
+                                Zaïre, première nation d'Afrique subsaharienne à fouler la pelouse d'une Coupe du Monde.
+                                À travers des archives sonores rares et le
+                                témoignage des héros vivants de cette épopée, nous explorons un mythe fondateur qui
+                                continue d'inspirer les nouvelles générations.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>19h00 - 20h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Émission 6 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Leopard_RDC%2C_Kinshasa.jpg/250px-Leopard_RDC%2C_Kinshasa.jpg"
+                                class="programme-img" alt="Analyse Internationale">
+                            <span class="programme-category"><i class="fas fa-globe-europe me-1"></i>
+                                Martyrs</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Le Chaudron de Martyrs" (Ferveur et Supporters)</h3>
+                            <p class="programme-description-elegant">
+                                Le stade des Martyrs n'est pas qu'un terrain, c'est un cœur qui bat, un volcan en
+                                ébullition. 'Le Chaudron de Martyrs'
+                                vous plonge dans l'expérience sensorielle des tribunes congolaises. Chants, couleurs,
+                                émotions pures : une immersion au cœur de la passion populaire qui transcende le simple
+                                jeu.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>20h00 - 21h00</div>
+                                <div class="programme-host">
+                                    <img src="https://lecorrespondant.cd/glis_c/lecorrespondant/20241102083023_WhatsAppImage2024-11-02at08.26.15.jpeg"
+                                        class="host-avatar" alt="Animateur">
+                                    <span>Eliezr Tambwe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+        <!-- Section Animateurs -->
+        <section id="animateurs" class="animateurs-section fade-in">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="mb-3">Nos Animateurs</h2>
+                    <p class="text-muted">Des journalistes et experts reconnus pour leur expertise politique</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1xqDfW-a6rEDLIjo34TFeO6s4l_eFrMlQsA&s"
+                                class="animateur-avatar" alt="Pierre Martin">
+                            <h4 class="animateur-name">Hon. Eliezer Tambwe </h4>
+                            <div class="animateur-role">le Directeur président de la Chaine</div>
+                            <p class="small">Actuel ministre de l'ancien Combattant</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/Hq-S9XKKx5w/hqdefault.jpg" class="animateur-avatar"
+                                alt="Sophie Laurent">
+                            <h4 class="animateur-name">Arsen </h4>
+                            <div class="animateur-role">Journaliste D'investigation</div>
+                            <p class="small">Spécialiste des relations sur terrain. </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/xLPn2pZ9mLE/maxresdefault.jpg" class="animateur-avatar"
+                                alt="Thomas Dubois">
+                            <h4 class="animateur-name">Thomas </h4>
+                            <div class="animateur-role">Analyste Géopolitique</div>
+                            <p class="small">Auteur de plusieurs ouvrages sur la géopolitique.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/njVcX4fTvvY/sddefault.jpg" class="animateur-avatar"
+                                alt="Marie Moreau">
+                            <h4 class="animateur-name">Marie </h4>
+                            <div class="animateur-role">Éditorialiste Politique</div>
+                            <p class="small">Éditorialiste primée, spécialiste des élections et des systèmes politiques.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section Émissions Spéciales -->
+        <section class="emissions-speciales fade-in">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Émissions Spéciales</h2>
+                <p class="text-muted">Programmes événementiels et reportages exclusifs</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-vote-yea"></i>
+                        </div>
+                        <h4> Football RDC : Le Cœur Bat au Rythme des Léopards</h4>
+                        <p>Couverture complète de notre Cultures avec analyses en direct, interviews exclusives et
+                            décryptage des résultats. <br>
+                            En 2026, la République démocratique du Congo s'affirme plus que jamais comme une nation de
+                            football qui compte. Des terrains poussiéreux de Kinshasa aux pelouses européennes,
+                            découvrez comment le talent congolais se réinvente. Explorez une passion vibrante qui
+                            transforme chaque match en célébration de l'esprit sportif.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4> Football RDC : Ferveur, Gloire et Ambition</h4>
+                        <p>Exploration des liens entre la passion populaire et les enjeux sportifs, avec des reportages
+                            dans les coulisses de la sélection.
+                            <br>
+                            Explorez l'héritage fascinant du football congolais. De la gloire de 1974 à la quête du
+                            Mondial 2026,
+                            laissez-vous transporter par l'énergie d'un peuple dont le football est le plus grand
+                            trésor.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Le Concept de "L'Esprit Léopard"</h4>
+                        <p>Impossible de parler de football congolais sans mentionner la célèbre expression :
+
+                            C'est le symbole de l'amour inconditionnel du jeu et de l'ingéniosité des joueurs. Face aux
+                            défis, le joueur congolais crée, dribble et surprend. C'est une culture de l'attaque et de
+                            la créativité transformée en art de jouer <br>
+                            Pour ceux qui veulent approfondir l'histoire derrière ces traditions, vous pouvez diriger
+                            vers le site de la Fédération Congolaise de Football Association (FECOFA) qui est le gardien
+                            de ce riche patrimoine sportif.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <!-- SECTION AGENDA AVEC CARTES STYLISÉES -->
+        <section id="agenda" class="agenda-section fade-in">
+            <div class="agenda-header">
+                <h2>agenda des émissions de football </h2>
+                <p class="text-muted">Programme détaillé de la semaine - Ne manquez aucun de nos rendez-vous</p>
+            </div>
+
+            <!-- Navigation des jours -->
+            <div class="agenda-nav">
+                <div class="agenda-nav-item active" data-day="lundi">
+                    <div class="nav-day">15</div>
+                    <div class="nav-weekday">LUNDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="mardi">
+                    <div class="nav-day">16</div>
+                    <div class="nav-weekday">MARDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="mercredi">
+                    <div class="nav-day">17</div>
+                    <div class="nav-weekday">MERCREDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="jeudi">
+                    <div class="nav-day">18</div>
+                    <div class="nav-weekday">JEUDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="vendredi">
+                    <div class="nav-day">19</div>
+                    <div class="nav-weekday">VENDREDI</div>
+                </div>
+            </div>
+
+            <!-- Cartes d'agenda -->
+            <div class="row g-4 agenda-cards-container">
+                <!-- Lundi -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h30</span>
+                            <span class="agenda-badge agenda-live">EN DIRECT</span>
+                            <h4 class="agenda-title">Retour sur l'amertume de la CAN 2025.</h4>
+                            <p class="agenda-description">
+                                La République Démocratique du Congo a vu son parcours s'arrêter brutalement en huitièmes
+                                de finale face à l'Algérie le 6 janvier dernier. <br>
+                                Un but encaissé en prolongation a mis fin au rêve continental. Cette émission revient
+                                sur cet instant de bascule, analysant
+                                les raisons de cette défaite précoce et l'état d'esprit qui règne au sein de la
+                                sélection après ce revers.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/wjszzWQSorY/maxresdefault.jpg" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Hon Eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-landmark me-1"></i> Sport</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h30 - 22h30</span>
+                            <span class="agenda-badge agenda-exclusive">EXCLUSIF</span>
+                            <h4 class="agenda-title">L'heure est aux bilans et aux enseignements.</h4>
+                            <p class="agenda-description">Nous décortiquons les choix tactiques de Sébastien Desabre et
+                                les performances individuelles qui ont marqué le tournoi. Des interviews exclusives avec
+                                des joueurs rentrés au pays nous permettent de comprendre ce qui a manqué aux Léopards
+                                pour franchir ce cap crucial. C'est un moment de vérité où l'on ne cache rien des
+                                insuffisances apparues durant la compétition.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/3P0nuofi1X8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC6J3m5hxsKjRVv7Gn5yevOaX67Xw"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-city me-1"></i>Gouvernnement </span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h30 - 22h30</span>
+                            <span class="agenda-badge agenda-exclusive">EXCLUSIF</span>
+                            <h4 class="agenda-title">Projection immédiate sur l'objectif Mondial 2026 </h4>
+                            <p class="agenda-description">L'histoire ne s'arrête pas là. Tout le pays a désormais les
+                                yeux rivés sur le barrage intercontinental décisif prévu le 31 mars 2026. Cette émission
+                                est le premier jalon de notre mobilisation. Nous commençons la préparation psychologique
+                                et tactique de ce rendez-vous capital, en esquissant déjà le profil de nos potentiels
+                                adversaires.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2TiohmDi1wrGP7orzqDcZ0QYodhYaTXmocQ&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-city me-1"></i> Ministère</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Mardi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card highlight floating-card">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>12h30 - 13h30</span>
+                            <span class="agenda-badge agenda-exclusive">EXCLUSIF</span>
+                            <h4 class="agenda-title">Conséquences tactiques et psychologiques</h4>
+                            <p class="agenda-description">Autour de la table, nos experts et anciens joueurs
+                                décortiquent les implications de cette décision. Jouer "à l'extérieur" pour un match
+                                couperet change toute la donne. Nous débattons de l'impact sur le système de jeu, mais
+                                aussi sur le moral des troupes. La ferveur des supporters, habituellement le "douzième
+                                homme", sera-t-elle suffisante à distance</p>
+                            <div class="agenda-speaker">
+                                <img src="https://www.kbs-rdc.com/wp-content/uploads/2024/05/DU-29-07.jpg"
+                                    class="speaker-avatar" alt="doudou">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-line me-1"></i> Économie</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>14h30 - 15h30</span>
+                            <span class="agenda-badge">SPECIAL</span>
+                            <h4 class="agenda-title">L'avenir du football congolais en question </h4>
+                            <p class="agenda-description">Au-delà de l'urgence du barrage, cette émission se veut une
+                                réflexion sur les infrastructures sportives du pays. Nous abordons la philosophie de
+                                développement du football local et les défis structurels que la RDC doit relever pour ne
+                                plus dépendre d'installations étrangères. C'est un appel à l'action pour les autorités
+                                sportives et politiques.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://www.mwindacongo.com/uploads/actualites/1754558821_rdc-vers-lorganisation-effective-dun-dialogue-national-inclusif-sous-la-houlette-de-kinshasa.jpg"
+                                    class="speaker-avatar" alt="dialogue">
+                                <span class="speaker-name">Animé par Hon Eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-europe me-1"></i> Avenir du
+                                    foot</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h30 - 21h30</span>
+                            <span class="agenda-badge">Football Féminin </span>
+                            <h4 class="agenda-title">Place aux championnes de demain</h4>
+                            <p class="agenda-description">Le football féminin congolais connaît une ascension
+                                fulgurante, portée par une détermination sans faille. Cette émission met en lumière les
+                                progrès réalisés par les Léopards Dames, qui rêvent de qualification pour la prochaine
+                                Coupe d'Afrique des Nations féminine. Nous donnons la parole aux joueuses et au staff
+                                pour comprendre les défis spécifiques qu'elles rencontrent.</p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNYdl92hE3Frnl44X_W9SvnP_mBCTNgDtkug&s"
+                                    class="speaker-avatar" alt="culture">
+                                <span class="speaker-name">Animé par Hon. eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-europe me-1"></i> Feminin</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Mercredi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h30</span>
+                            <span class="agenda-badge agenda-live">Footbal feminin</span>
+                            <h4 class="agenda-title">Le développement local, un enjeu majeur</h4>
+                            <p class="agenda-description">Nous partons à la rencontre des clubs féminins de la LINAFEF
+                                (Ligue Nationale de Football Féminin). Au-delà de l'équipe nationale, c'est toute une
+                                base qui se construit. Reportages sur le terrain pour découvrir comment les jeunes
+                                filles s'approprient ce sport, bravant les préjugés et les manques de moyens pour vivre
+                                leur passion.</p>
+                            <div class="agenda-speaker">
+                                <img src="https://photos.radiookapi.net/picture/20240722064111094423_WhatsApp_Image_2024-07-21_at_21.55.54_1.jpeg?imgmax=1200"
+                                    class="speaker-avatar" alt="eliezer">
+                                <span class="speaker-name">Animé par son excellence </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-americas me-1"></i>
+                                    feminin</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h40 - 22h40</span>
+                            <span class="agenda-badge agenda-live">Autre Sport</span>
+                            <h4 class="agenda-title">Le Congo, terre de diversité sportive</h4>
+                            <p class="agenda-description">Si le football domine les passions, la RDC brille dans de
+                                nombreuses autres disciplines. Cette émission fait le tour des terrains, des parquets et
+                                des bassins pour célébrer nos autres athlètes qui portent haut les couleurs nationales
+                                lors des compétitions africaines et mondiales.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR5EKn_vrjWGHWT2YJeFqd9zJwbQdMydEQsA&s"
+                                    class="speaker-avatar" alt="ntambwe">
+                                <span class="speaker-name">Animé par Manzenga Dieier ministre</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-americas me-1"></i> Autre
+                                    sport</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h50 - 23h50</span>
+                            <span class="agenda-badge agenda-live">Autre Sport</span>
+                            <h4 class="agenda-title">Gros plan sur le Basketball et le Handball. </h4>
+                            <p class="agenda-description">Des sports collectifs où le physique et le talent congolais
+                                s'expriment pleinement. Interviews avec les stars locales, focus sur les championnats
+                                nationaux et analyses des chances de qualification pour les Jeux Olympiques, là où nos
+                                équipes ont souvent brillé.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2023/12/22/jad20231222-decryptage-rdc-est-crise-securitaire.jpg"
+                                    class="speaker-avatar" alt="natmbwe">
+                                <span class="speaker-name">Animé par meya</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-americas me-1"></i> autre Sport
+                                </span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Jeudi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h00</span>
+                            <span class="agenda-badge agenda-exclusive">EXCLUSIF</span>
+                            <h4 class="agenda-title">Athlétisme et sports émergents. </h4>
+                            <p class="agenda-description">
+                                Nous mettons également en avant ces disciplines moins médiatisées mais riches en
+                                potentiel : l'athlétisme et ses marathoniens, la boxe qui a une histoire glorieuse, et
+                                d'autres sports qui tentent de se faire une place au soleil. Une bouffée d'air frais et
+                                un rappel que le sport congolais est pluriel.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1APplVFsd3hMbFft5dnhMSjuLVBIfHgGUAQ&s"
+                                    class="speaker-avatar" alt="ntambwe">
+                                <span class="speaker-name">Animé par Pierre Martin</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i> sport
+                                    emérgent</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h00 - 22h00</span>
+                            <span class="agenda-badge agenda-exclusive">Judo et Karaté</span>
+                            <h4 class="agenda-title">L'excellence martiale congolaise</h4>
+                            <p class="agenda-description">La RDC possède une tradition forte dans les arts martiaux, et
+                                notamment le judo et le karaté. Cette émission rend hommage à la discipline, à l'esprit
+                                combatif et aux valeurs morales qui sous-tendent ces sports. Nous rencontrons les
+                                maîtres, les entraîneurs et les jeunes champions.</p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/LZtiwF_Lies/maxresdefault.jpg" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Meya osee</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i> Analyse</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h00 - 23h00</span>
+                            <span class="agenda-badge agenda-exclusive">Autre jeux</span>
+                            <h4 class="agenda-title">Préparation aux Jeux Africains et compétitions internationales</h4>
+                            <p class="agenda-description"> Avec un focus sur les échéances à venir, nous suivons la
+                                préparation intense de nos athlètes. Reportages dans les dojos de Kinshasa et
+                                d'ailleurs, pour comprendre les sacrifices consentis et les rêves de médailles qui
+                                animent nos judokas et karatékas.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.redd.it/jp2afdxvcyae1.png" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Pierre Martin</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i> Emission</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Vendredi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>19h00 - 21h00</span>
+                            <span class="agenda-badge agenda-live">Actualité Sportive Générale </span>
+                            <h4 class="agenda-title"> Le tour complet de l'actu sportive de la semaine</h4>
+                            <p class="agenda-description">Un condensé de toutes les nouvelles, les résultats de dernière
+                                minute et les déclarations marquantes qui ont agité le monde du sport congolais du lundi
+                                au vendredi. C'est l'émission idéale pour ne rien manquer avant le week-end de
+                                compétitions. <br> <b>Les enjeux du week-end.</b> Gros plan sur les matchs à suivre
+                                absolument
+                                ce samedi et ce dimanche, que ce soit en Linafoot, dans les championnats africains de
+                                clubs ou dans les autres disciplines. Analyse des forces en présence et pronostics de
+                                nos experts pour faire monter la pression avant le coup d'envoi
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlbD-N2FH9CYPOdBX77rk86oiWQO_8-F9HxA&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i> Actualité</span>
+                                <a href="rendez-vous.html" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>19h00 - 21h00</span>
+                            <span class="agenda-badge agenda-live">Actualité</span>
+                            <h4 class="agenda-title">Débat et prospective </h4>
+                            <p class="agenda-description"> En fin d'émission, nos invités et chroniqueurs débattent des
+                                grandes questions qui traversent le sport congolais : gouvernance, infrastructures,
+                                financement. Un moment d'échange et de réflexion pour penser l'avenir du sport en RDC,
+                                dans l'espoir de voir briller nos athlètes sur toutes les scènes du monde. <br>
+                                <b>Le célèbre supporter</b> Michel Kaku Mboladinga, affectueusement surnommé "Lumumba"
+                                en raison de sa ressemblance frappante et de sa pose emblématique rendant hommage au
+                                héros national Patrice Lumumba, a récemment été nommé Ambassadeur des sports de la
+                                République démocratique du Congo (RDC).
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://deskeco.com/sites/default/files/styles/1024x578/public/2019-10/okapi.jpg?itok=wx4F52V4"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Sophie </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i> Actualité</span>
+                                <a href="login.html" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h00 - 23h00</span>
+                            <span class="agenda-badge agenda-live">Club </span>
+                            <h4 class="agenda-title">Actualités des Clubs de Football Congolais (Janvier 2026)</h4>
+                            <p class="agenda-description">
+                                <b>TP Mazembe : Leader et en bonne voie </b> <br>
+                                Le Tout Puissant Mazembe de Lubumbashi domine les débats en Linafoot Ligue 1. L'équipe a
+                                démarré l'année 2026 en force, comme l'atteste sa victoire 2-0 contre Malole début
+                                janvier.
+                                Sous la houlette de l'entraîneur Lamine N'Diaye, le club affiche une attaque
+                                chirurgicale et une défense imperméable, dominant sa zone Centre-Sud. <br>
+                                <b>AS Vita Club : Des ambitions contrariées</b> L'AS Vita Club de Kinshasa a connu un
+                                début d'année mouvementé. Bien que l'équipe ait démarré la phase retour du championnat
+                                en fanfare le 18 janvier 2026, elle fait face à des défis majeurs <br>
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWrRLIpv3X5A40dKJPByWo1H3jBUJp00y4Pg&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par osee</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i>Actualité</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouton pour voir tout l'agenda -->
+            <div class="text-center mt-5">
+                <button id="showAllAgenda" class="btn btn-elegant px-5"><i class="fas fa-calendar-alt me-2"></i>Voir
+                    l'agenda complet de la semaine</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+
+
+        <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Navigation rapide -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Replay</a></li>
+                        <li><a href="login.html"><i class="fas fa-chevron-right me-2"></i>Mon compte</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Plan du site</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope me-3"></i>tokomiwapi@gmail.com</li>
+                        <li><i class="fas fa-phone me-3"></i> +21655550359</li>
+                        <li><i class="fas fa-headset me-3"></i> Support technique</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm mt-3">
+                        <i class="fas fa-comment-dots me-2"></i>Formulaire de contact
+                    </a>
+                </div>
+
+                <!-- Mentions légales -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Mentions légales</a></li>
+                        <li><a href="#"><i class="fas fa-universal-access me-2"></i>Accessibilité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                    <div class="app-download mt-4">
+                        <p class="mb-2">Téléchargez notre app</p>
+                        <div class="d-flex">
+                            <a href="#" class="btn btn-dark btn-sm me-2">
+                                <i class="fab fa-apple me-1"></i> App Store
+                            </a>
+                            <a href="#" class="btn btn-dark btn-sm">
+                                <i class="fab fa-google-play me-1"></i> Play Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Footer bottom -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3"></i>
+                        <div>
+                            <div class="brand-text">Tokomi <span class="highlight">Wapi</span>TV</div>
+                            <p class="footer-copyright mb-0">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="language-selector mt-3 mt-md-0">
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option selected>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>العربية</option>
+                        </select>
+                        <button class="btn btn-link btn-sm text-light" id="backToTop">
+                            <i class="fas fa-arrow-up me-1"></i>Retour en haut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="programme.js"></script>
+
+</body>
+
+</html>

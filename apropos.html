@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qui Sommes Nous - Tokomi Wapi TV</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="actapp.css">
+   
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-satellite-dish me-2"></i>
+                <span class="brand-text">TOKOMI<span style="color: var(--accent-color);">WAPI</span>TV</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Accueil</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="programmesDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            Programmes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Politique</a></li>
+                            <li><a class="dropdown-item" href="#">Débats</a></li>
+                            <li><a class="dropdown-item" href="#">Football</a></li>
+                            <li><a class="dropdown-item" href="#">Culture</a></li>
+                            <li><a class="dropdown-item" href="#">Musique</a></li>
+                            <li><a class="dropdown-item" href="#">Actualités</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Direct</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Replay</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+  
+    <!-- Hero Section avec Carousel -->
+<section class="hero-section">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+        </div>
+        
+        <!-- Slides -->
+        <div class="carousel-inner">
+            <!-- Slide 1 - Politique -->
+            <div class="carousel-item active">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/BfQFvR03NTU/mqdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">POLITIQUE</div>
+                        <h1 class="hero-title">Les Grands Débats de l'Année 2026</h1>
+                        <p class="hero-subtitle">Analyse exclusive des enjeux politiques qui façonnent notre avenir</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-play-circle me-2"></i> Voir le débat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Sport -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/JH0HfUP10qs/sddefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">SPORT</div>
+                        <h1 class="hero-title">Championnat National 2026</h1>
+                        <p class="hero-subtitle">Suivez en direct les matchs décisifs de la saison</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-tv me-2"></i> Regarder en direct
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Culture -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                 url('https://i.ytimg.com/vi/AYMIhhVNeMo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA2zeptRMXRt5KD6ZbUv2vBd1wjng');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">CULTURE</div>
+                        <h1 class="hero-title">Festival des Arts Contemporains</h1>
+                        <p class="hero-subtitle">Découvrez les talents émergents de la scène artistique</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-ticket-alt me-2"></i> Réserver maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Musique -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/eU9dcY5IcSg/maxresdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">MUSIQUE</div>
+                        <h1 class="hero-title">Concert Exclusif en Streaming</h1>
+                        <p class="hero-subtitle">Vivez l'expérience musicale depuis chez vous</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-music me-2"></i> Écouter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contrôles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    </div>
+</section>
+
+    <!-- À Propos Section -->
+    <section id="apropos" class="section-spacing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-fade-in-up">À Propos de Notre Chaîne</h2>
+                <p class="section-subtitle animate-fade-in-up delay-1">
+                    Une histoire d'engagement médiatique et d'excellence depuis près de 15 ans
+                </p>
+            </div>
+            
+            <div class="about-content-wrapper animate-fade-in-up delay-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="feature-card">
+                            <div class="card-img-wrapper">
+                                <img src="https://tokomiwapi.info/wp-content/uploads/2025/04/cropped-cropped-LOGO-CHAINE-TOKOMI.png" 
+                                     alt="Logo Tokomi Wapi TV" class="card-img">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h3 class="mb-4">Notre Histoire</h3>
+                        <p class="mb-4">
+                            Fondée en 2010, <strong>Tokomi Wapi TV</strong> est devenue l'une des chaînes de télévision 
+                            les plus influentes et respectées de notre pays. Depuis nos débuts modestes, nous avons 
+                            évolué pour devenir un média de référence, reconnu pour la qualité de notre programmation 
+                            et notre engagement envers l'excellence journalistique.
+                        </p>
+                        <p class="mb-4">
+                            Notre chaîne s'est construite autour d'une conviction simple : l'information est un pilier 
+                            essentiel de la démocratie et du développement. Nous nous efforçons chaque jour de fournir 
+                            un contenu diversifié, équilibré et de haute qualité à nos téléspectateurs.
+                        </p>
+                        <p>
+                            Aujourd'hui, avec une couverture nationale et une présence numérique en croissance, 
+                            Tokomi Wapi TV continue d'innover pour rester à la pointe de l'industrie médiatique 
+                            tout en restant fidèle à ses valeurs fondatrices.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & But Section -->
+    <section id="mission" class="section-spacing bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-fade-in-up">Notre Mission & But</h2>
+                <p class="section-subtitle animate-fade-in-up delay-1">
+                    Les principes fondamentaux qui guident chacune de nos actions
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="feature-card animate-fade-in-up delay-1">
+                        <div class="card-badge">Mission</div>
+                        <div class="card-img-wrapper">
+                            <img src="https://dabvideo.tv/images/movies/serie/tokomi-wapi.jpg" 
+                                 alt="Mission de la chaîne" class="card-img">
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="card-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3 class="card-title">Notre Mission</h3>
+                            <p class="card-text">
+                                Informer, éduquer et divertir notre public avec intégrité et professionnalisme. 
+                                Nous nous engageons à fournir une information fiable, des programmes culturels 
+                                enrichissants et des divertissements de qualité.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="feature-card animate-fade-in-up delay-2">
+                        <div class="card-badge">Vision</div>
+                        <div class="card-img-wrapper">
+                            <img src="https://tokomiwapi.info/wp-content/uploads/2025/11/IMG-20251126-WA0006-768x512.jpg" 
+                                 alt="Vision de la chaîne" class="card-img">
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="card-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3 class="card-title">Notre Vision</h3>
+                            <p class="card-text">
+                                Devenir la référence médiatique nationale et régionale, reconnue pour son excellence, 
+                                son innovation et son impact positif sur la société et le développement de notre pays.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="feature-card animate-fade-in-up delay-3">
+                        <div class="card-badge">Valeurs</div>
+                        <div class="card-img-wrapper">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAkeyELwFtb0c44PbOwzni81NkXHbppp4Pxg&s" 
+                                 alt="Valeurs de la chaîne" class="card-img">
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="card-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3 class="card-title">Nos Valeurs</h3>
+                            <p class="card-text">
+                                Intégrité, impartialité, innovation et responsabilité sociale. Ces valeurs fondamentales 
+                                guident toutes nos actions et décisions éditoriales pour un journalisme éthique et engagé.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section simplifiée -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-fade-in-up">Notre Impact en Chiffres</h2>
+                <p class="section-subtitle animate-fade-in-up delay-1">
+                    Des années de dévouement au service de l'information et du divertissement
+                </p>
+            </div>
+            
+            <div class="stats-content">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-item animate-fade-in-up delay-1">
+                            <div class="stat-number" data-count="17">0</div>
+                            <div class="stat-text">Années d'Expérience</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-item animate-fade-in-up delay-2">
+                            <div class="stat-number" data-count="5">0</div>
+                            <div class="stat-text">Téléspectateurs Quotidiens</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-item animate-fade-in-up delay-3">
+                            <div class="stat-number" data-count="150">0</div>
+                            <div class="stat-text">Employés Dédiés</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-item animate-fade-in-up delay-4">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-text">Diffusion Continue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectifs Section -->
+    <section id="objectifs" class="section-spacing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-fade-in-up">Nos Objectifs Stratégiques</h2>
+                <p class="section-subtitle animate-fade-in-up delay-1">
+                    Les objectifs qui guident notre développement et notre programmation
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="feature-card animate-fade-in-up delay-1">
+                        <div class="card-img-wrapper">
+                            <img src="https://media.info/x/main_og-131220.png" 
+                                 alt="Objectif information" class="card-img">
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="card-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <h3 class="card-title">Informer avec Excellence</h3>
+                            <p class="card-text">
+                                Fournir une information précise, vérifiée et impartiale sur les événements nationaux 
+                                et internationaux. Développer des formats innovants pour rendre l'information accessible.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="feature-card animate-fade-in-up delay-2">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Objectif éducation" class="card-img">
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="card-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="card-title">Éduquer et Sensibiliser</h3>
+                            <p class="card-text">
+                                Produire des programmes éducatifs de qualité qui contribuent à l'élévation du niveau 
+                                de connaissance de la population et sensibilisent aux enjeux sociaux et environnementaux.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="feature-card animate-fade-in-up delay-3">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Objectif innovation" class="card-img">
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="card-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3 class="card-title">Innover Constamment</h3>
+                            <p class="card-text">
+                                Adopter les dernières technologies de diffusion et de production pour améliorer 
+                                l'expérience télévisuelle et développer une plateforme numérique complémentaire.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investigations Section -->
+    <section id="investigations" class="section-spacing bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-fade-in-up">Nos Investigations</h2>
+                <p class="section-subtitle animate-fade-in-up delay-1">
+                    Un journalisme d'investigation rigoureux au service de la vérité
+                </p>
+            </div>
+            
+            <div class="about-content-wrapper animate-fade-in-up delay-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h3 class="mb-4">Journalisme d'Investigation</h3>
+                        <p class="mb-4">
+                            Notre département d'investigation est reconnu pour son travail approfondi et courageux. 
+                            Nos journalistes mènent des enquêtes rigoureuses sur des sujets d'intérêt public, souvent 
+                            avec un impact significatif sur la société.
+                        </p>
+                        <p class="mb-4">
+                            Nous nous spécialisons dans les investigations sur la transparence gouvernementale, 
+                            la lutte contre la corruption, la protection de l'environnement et les droits des citoyens. 
+                            Nos reportages ont conduit à des réformes importantes et à une meilleure gouvernance.
+                        </p>
+                        <p>
+                            Chaque enquête est menée avec la plus grande rigueur éthique, en vérifiant minutieusement 
+                            les faits et en donnant la parole à toutes les parties concernées avant toute diffusion.
+                        </p>
+                    </div>
+                    <div class="col-lg-6 mt-4 mt-lg-0">
+                        <div class="feature-card">
+                            <div class="card-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Équipe d'investigation" class="card-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actions Section améliorée -->
+    <section id="actions" class="section-spacing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title animate-fade-in-up">Nos Actions Engagées</h2>
+                <p class="section-subtitle animate-fade-in-up delay-1">
+                    Notre engagement concret envers la société et l'environnement
+                </p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="action-card animate-fade-in-up delay-1">
+                        <div class="action-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Campagnes Sociales" class="action-img">
+                        </div>
+                        <div class="action-content">
+                            <h3 class="action-title">Campagnes Sociales</h3>
+                            <p class="action-text">
+                                Nous organisons régulièrement des campagnes de sensibilisation sur des enjeux sociaux 
+                                cruciaux : éducation, santé publique, égalité des chances et protection de l'enfance.
+                                Ces initiatives visent à créer un impact positif durable dans nos communautés.
+                            </p>
+                            <a href="#" class="action-link">
+                                En savoir plus <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="action-card animate-fade-in-up delay-2">
+                        <div class="action-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Protection Environnementale" class="action-img">
+                        </div>
+                        <div class="action-content">
+                            <h3 class="action-title">Protection Environnementale</h3>
+                            <p class="action-text">
+                                À travers des documentaires et reportages, nous militons pour la protection de 
+                                l'environnement et soutenons des initiatives de développement durable. 
+                                Notre équipe dédiée couvre les enjeux écologiques les plus pressants.
+                            </p>
+                            <a href="#" class="action-link">
+                                Découvrir nos actions <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="action-card animate-fade-in-up delay-3">
+                        <div class="action-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Promotion Culturelle" class="action-img">
+                        </div>
+                        <div class="action-content">
+                            <h3 class="action-title">Promotion Culturelle</h3>
+                            <p class="action-text">
+                                Nous produisons et diffusons des programmes mettant en valeur le patrimoine culturel 
+                                national et les talents locaux dans tous les domaines artistiques. 
+                                Notre mission est de préserver et promouvoir notre riche héritage culturel.
+                            </p>
+                            <a href="#" class="action-link">
+                                Explorer la culture <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="action-card animate-fade-in-up delay-4">
+                        <div class="action-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Débats Publics" class="action-img">
+                        </div>
+                        <div class="action-content">
+                            <h3 class="action-title">Débats Publics</h3>
+                            <p class="action-text">
+                                Nous organisons des débats télévisés sur les grands enjeux nationaux, permettant 
+                                un dialogue constructif entre décideurs, experts et citoyens. 
+                                Ces espaces de discussion favorisent la démocratie et la participation citoyenne.
+                            </p>
+                            <a href="#" class="action-link">
+                                Voir les débats <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="politique.html"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="mailto:tokomiwapi@gmail.com"><i class="fas fa-envelope me-2"></i>tokomiwapi@gmail.com</a></li>
+                        <li><a href="tel:+21655550359"><i class="fas fa-phone me-2"></i>+216 55550359</a></li>
+                        <li><a href="#"><i class="fas fa-headset me-2"></i>Support technique</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3" style="color: var(--accent-color);"></i>
+                        <div>
+                            <h4 class="mb-0" style="color: var(--text-primary);">TOKOMI<span style="color: var(--accent-color);">WAPI</span>TV</h4>
+                            <p class="mb-0" style="color: var(--text-muted);">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="btn btn-primary btn-sm" id="backToTop" style="background: var(--gradient-primary); border: none;">
+                        <i class="fas fa-arrow-up me-1"></i>Retour en haut
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Animated counters
+        const statNumbers = document.querySelectorAll('.stat-number[data-count]');
+        const statsSection = document.querySelector('.stats-section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    statNumbers.forEach(stat => {
+                        if (!stat.hasAttribute('data-animated')) {
+                            stat.setAttribute('data-animated', 'true');
+                            const target = parseInt(stat.getAttribute('data-count'));
+                            let current = 0;
+                            const increment = target / 50;
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current >= target) {
+                                    current = target;
+                                    clearInterval(timer);
+                                }
+                                stat.textContent = Math.floor(current);
+                            }, 30);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Smooth scroll to top
+        document.getElementById('backToTop').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for animations
+        const animateElements = document.querySelectorAll('.animate-fade-in-up');
+        const animationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        animateElements.forEach(element => {
+            animationObserver.observe(element);
+        });
+
+        // Activate current nav link
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage || 
+                    (currentPage === 'about1.html' && link.textContent.includes('Qui sommes-nous'))) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

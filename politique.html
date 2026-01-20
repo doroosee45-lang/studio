@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Politique | Tokomi wapi Tv</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="programme.css">
+   <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-landmark"></i> Tokomi Wapi Tv</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#emissions"><i class="fas fa-broadcast-tower me-1"></i>Émissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#animateurs"><i class="fas fa-users me-1"></i>Animateurs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#agenda"><i class="fas fa-calendar-alt me-1"></i>Agenda</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Politique -->
+    <!-- Hero Section avec Carousel -->
+<section class="hero-section">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+        </div>
+        
+        <!-- Slides -->
+        <div class="carousel-inner">
+            <!-- Slide 1 - Politique -->
+            <div class="carousel-item active">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/BfQFvR03NTU/mqdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">POLITIQUE</div>
+                        <h1 class="hero-title">Les Grands Débats de l'Année 2026</h1>
+                        <p class="hero-subtitle">Analyse exclusive des enjeux politiques qui façonnent notre avenir</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-play-circle me-2"></i> Voir le débat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Sport -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/JH0HfUP10qs/sddefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">SPORT</div>
+                        <h1 class="hero-title">Championnat National 2026</h1>
+                        <p class="hero-subtitle">Suivez en direct les matchs décisifs de la saison</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-tv me-2"></i> Regarder en direct
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Culture -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                 url('https://i.ytimg.com/vi/AYMIhhVNeMo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA2zeptRMXRt5KD6ZbUv2vBd1wjng');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">CULTURE</div>
+                        <h1 class="hero-title">Festival des Arts Contemporains</h1>
+                        <p class="hero-subtitle">Découvrez les talents émergents de la scène artistique</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-ticket-alt me-2"></i> Réserver maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Musique -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/eU9dcY5IcSg/maxresdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">MUSIQUE</div>
+                        <h1 class="hero-title">Concert Exclusif en Streaming</h1>
+                        <p class="hero-subtitle">Vivez l'expérience musicale depuis chez vous</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-music me-2"></i> Écouter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contrôles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    </div>
+</section>
+
+
+
+
+
+
+    <!-- Programme Principal -->
+    <div class="container">
+        <section id="emissions" class="programme-principal">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Nos Rendez-vous de la Poliqtique </h2>
+                <p class="text-muted"> L'Échiquier National (Introduction)</p>
+            </div>
+            <div class="row g-4">
+
+
+
+                <!-- Émission 1 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://b-onetv.cd/wp-content/uploads/2022/01/Kabila_Tshisekedi.jpg"
+                                class="programme-img" alt="Forum Culurel">
+                            <span class="programme-category"><i class="fas fa-balance-scale me-1"></i>stabilité</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Le cap vers la stabilité </h3>
+                            <p class="programme-description-elegant">
+                                Deux ans après le cycle électoral de 2023-2024, la RDC se trouve à une période charnière
+                                de son histoire politique. Sous l'impulsion du second mandat de Félix Tshisekedi, les
+                                enjeux de 2026 se concentrent sur la décentralisation effective et le renforcement de
+                                l'autorité de l'État sur l'ensemble du territoire national
+
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>14h00-15h30</div>
+                                <div class="programme-host">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/NTAMBWE_MPOSHI_CHARMANT_ELIEZER.jpg"
+                                        class="host-avatar" alt="Animateur">
+                                    <span>Son Excellence eliezer Tambwe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Émission 2 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://focus.courrierinternational.com/2025/06/27/0/0/7612/5074/640/427/60/0/989ca0b_ftp-import-images-1-j7mmz9llibrb-afp-644a22g.jpg"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>La Diplômatie </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">La diplomatie de l'influence</h3>
+                            <p class="programme-description-elegant">
+
+                                Au-delà de nos frontières, la voix du Congo résonne à nouveau dans les instances
+                                internationales. Entre la présidence d'organisations régionales et les partenariats
+                                stratégiques pour la transition écologique, la RDC s'affirme en 2026 comme une puissance
+                                médiatrice incontournable pour la paix et le développement en Afrique Centrale.
+
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>15h40 - 16h40</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Émission 3 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://forumdesas.cd/sites/default/files/styles/la_une_gauche/public/2025-08/Le%20projet%20PARC.JPG?itok=XbCkIqXA"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Action</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">La citoyenneté en action</h3>
+                            <p class="programme-description-elegant">
+                                La politique congolaise ne se joue pas seulement dans les palais ; elle vibre dans la
+                                société civile et l'engagement de la jeunesse. Découvrez comment le débat démocratique
+                                se modernise, entre plateformes digitales de redevabilité et forums populaires, pour une
+                                gouvernance plus proche des aspirations de chaque Congolais.
+                            </p>
+
+
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>17h00 - 18h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Émission 4 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFGpAYvkWJA8arGDH1rJwnIyk2mPZ0Tu69xQ&s"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>ministres
+                            </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Au cœur des ministères</h3>
+                            <p class="programme-description-elegant"> Cette émission décortique les grandes réformes
+                                législatives entamées en 2025. Nous analysons l'impact des politiques publiques sur le
+                                panier de la ménagère, la gratuité de l'enseignement et l'accès à la santé universelle,
+                                en confrontant les chiffres officiels aux réalités du terrain dans nos 26 provinces.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>18h00 - 19h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Émission 5-->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://www.afro.who.int/sites/default/files/2017-07/Atelier-CNP-PNDS-Zongo-March-2015_Eugene-Kab-Photos-89-copy_0.jpg"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Examen
+                            </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">La décentralisation en examen.</h3>
+                            <p class="programme-description-elegant">
+                                Nous donnons la parole aux gouverneurs et aux élus locaux. Comment les provinces
+                                gèrent-elles leur autonomie en 2026 ? Entre succès de développement local et défis
+                                financiers, nous explorons les coulisses du pouvoir provincial pour comprendre comment
+                                se construit le futur du pays loin de la capitale.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>19h00 - 20h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Émission 6 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://infos27.cd/wp-content/uploads/2025/01/IMG-20250103-WA0005.jpg"
+                                class="programme-img" alt="Analyse Internationale">
+                            <span class="programme-category"><i class="fas fa-globe-europe me-1"></i>Transparence
+                            </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Redevabilité et transparence</h3>
+                            <p class="programme-description-elegant">
+                                À travers des enquêtes exclusives, "Le Sommet et la Base" s'impose comme un miroir de
+                                l'action gouvernementale. Nous interrogeons les décideurs sur la lutte contre la
+                                corruption et l'efficacité de la gestion des ressources minières, piliers essentiels de
+                                la souveraineté économique du Congo.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>20h00 - 21h00</div>
+                                <div class="programme-host">
+                                    <img src="https://lecorrespondant.cd/glis_c/lecorrespondant/20241102083023_WhatsAppImage2024-11-02at08.26.15.jpeg"
+                                        class="host-avatar" alt="Animateur">
+                                    <span>Eliezr Tambwe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+        <!-- Section Animateurs -->
+        <section id="animateurs" class="animateurs-section fade-in">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="mb-3">Nos Animateurs</h2>
+                    <p class="text-muted">Des journalistes et experts reconnus pour leur expertise politique</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1xqDfW-a6rEDLIjo34TFeO6s4l_eFrMlQsA&s"
+                                class="animateur-avatar" alt="Pierre Martin">
+                            <h4 class="animateur-name">Hon. Eliezer Tambwe </h4>
+                            <div class="animateur-role">le Directeur président de la Chaine</div>
+                            <p class="small">Actuel ministre de l'ancien Combattant</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/Hq-S9XKKx5w/hqdefault.jpg" class="animateur-avatar"
+                                alt="Sophie Laurent">
+                            <h4 class="animateur-name">Arsen </h4>
+                            <div class="animateur-role">Journaliste D'investigation</div>
+                            <p class="small">Spécialiste des relations sur terrain. </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/xLPn2pZ9mLE/maxresdefault.jpg" class="animateur-avatar"
+                                alt="Thomas Dubois">
+                            <h4 class="animateur-name">Thomas </h4>
+                            <div class="animateur-role">Analyste Géopolitique</div>
+                            <p class="small">Auteur de plusieurs ouvrages sur la géopolitique.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/njVcX4fTvvY/sddefault.jpg" class="animateur-avatar"
+                                alt="Marie Moreau">
+                            <h4 class="animateur-name">Marie </h4>
+                            <div class="animateur-role">Éditorialiste Politique</div>
+                            <p class="small">Éditorialiste primée, spécialiste des élections et des systèmes politiques.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section Émissions Spéciales -->
+        <section class="emissions-speciales fade-in">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Émissions Spéciales</h2>
+                <p class="text-muted">Diplomatie : Le Souffle du Fleuve (Géopolitique)
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-vote-yea"></i>
+                        </div>
+                        <h4>La RDC face au monde</h4>
+                        <p>Dans un contexte mondial en mutation, quelle est la place du géant congolais ? Cette émission
+                            analyse les relations avec les pays voisins, la gestion des crises sécuritaires à l'Est et
+                            l'évolution de la coopération avec les grandes puissances mondiales autour des minerais
+                            critiques.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4> Le Congo, poumon vert et stratégique</h4>
+                        <p> En 2026, la diplomatie climatique est au centre de nos débats. Nous expliquons comment la
+                            RDC négocie sa position de "Pays Solution" face au changement climatique et comment ses
+                            ressources naturelles (cobalt, cuivre, forêt) sont utilisées comme leviers de négociation
+                            sur l'échiquier mondial. </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <h4> L'Instant Constitutionnel (Éducation Civique)
+                        </h4>
+                        <p> <b>Le respect des textes</b> Le socle de la République
+                            Impossible de parler de politique sans mentionner la Constitution. En prémier place, le
+                            débat sur
+                            l'équilibre des pouvoirs reste vif. Cette section rappelle les droits et devoirs de chaque
+                            citoyen, car une démocratie forte repose sur un peuple informé et conscient de la valeur de
+                            ses institutions.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+
+
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                        <h4> L'Instant Constitutionnel (Éducation Civique)</h4>
+                        <p> <b>Le Musée de la Politique Congolaise</b>
+                            Pour ceux qui souhaitent comprendre les racines de notre État, du discours de Lumumba à
+                            l'alternance de 2019, nous vous invitons à consulter les archives historiques du Parlement
+                            de la RDC pour revivre les grands moments législatifs de notre nation.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h4> L'Instant Constitutionnel (Éducation Civique)</h4>
+                        <p> <b>La Redevabilité : Le Citoyen au contrôle</b>
+                            L’Article 22 de notre Constitution garantit le droit à l’information. En 2026, cette
+                            rubrique décrypte comment chaque Congolais peut demander des comptes à ses élus. De la
+                            compréhension du budget national à la surveillance des chantiers publics dans votre
+                            quartier, nous vous donnons les clés juridiques pour passer du statut de spectateur à celui
+                            d'acteur engagé de la vie publique.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h4>Sécurité et Paix régionale</h4>
+                        <p>"Le Souffle du Fleuve" revient sur les efforts de pacification dans les zones de conflit.
+                            Entre accords de paix et restructuration des forces armées, nous donnons la parole aux
+                            experts militaires et diplomates pour comprendre les enjeux de la stabilité durable dans la
+                            région des Grands Lacs.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+        <!-- SECTION AGENDA AVEC CARTES STYLISÉES -->
+        <section id="agenda" class="agenda-section fade-in">
+            <div class="agenda-header">
+                <h2>agenda des émissions de la Politiques </h2>
+                <p class="text-muted">Programme détaillé de la semaine - Ne manquez aucun de nos rendez-vous
+                    <br><b>L'Éveil de la Nation (Épopée Politique)</b>
+                </p>
+            </div>
+
+            <!-- Navigation des jours -->
+            <div class="agenda-nav">
+                <div class="agenda-nav-item active" data-day="lundi">
+                    <div class="nav-day">15</div>
+                    <div class="nav-weekday">LUNDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="mardi">
+                    <div class="nav-day">16</div>
+                    <div class="nav-weekday">MARDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="mercredi">
+                    <div class="nav-day">17</div>
+                    <div class="nav-weekday">MERCREDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="jeudi">
+                    <div class="nav-day">18</div>
+                    <div class="nav-weekday">JEUDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="vendredi">
+                    <div class="nav-day">19</div>
+                    <div class="nav-weekday">VENDREDI</div>
+                </div>
+            </div>
+
+            <!-- Cartes d'agenda -->
+            <div class="row g-4 agenda-cards-container">
+                <!-- Lundi -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h30</span>
+                            <span class="agenda-badge agenda-live">la racine</span>
+                            <h4 class="agenda-title"> Les Racines de la Liberté (1940 - 1959)</h4>
+                            <p class="agenda-description">
+                                <b>L'émergence des consciences et les premières brèches</b> <br>
+                                Dans l'ombre du régime colonial, les "évolués" commencent à s'organiser au sein
+                                d'associations culturelles qui deviennent rapidement le foyer d'une contestation
+                                politique. Cette émission revient sur la naissance des premiers partis, comme l'ABAKO de
+                                Joseph Kasa-Vubu, et l'onde de choc des émeutes du 4 janvier 1959 à Léopoldville,
+                                véritable point de non-retour vers la souveraineté.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/wjszzWQSorY/maxresdefault.jpg" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Hon Eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-landmark me-1"></i> Racine </span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h30 - 22h30</span>
+                            <span class="agenda-badge agenda-exclusive">histoire</span>
+                            <h4 class="agenda-title">Patrice Lumumba et l'idéal panafricain</h4>
+                            <p class="agenda-description">Nous consacrons ce volet à l'ascension fulgurante du Mouvement
+                                National Congolais (MNC). Nous analysons le discours radical et unificateur de Lumumba,
+                                qui a su transcender les clivages ethniques pour exiger une indépendance immédiate et
+                                totale. C’est l’époque des Tables Rondes de Bruxelles où, contre toute attente, les
+                                leaders congolais imposent leur calendrier face à une métropole dépassée.
+                            </p>
+
+
+
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/3P0nuofi1X8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC6J3m5hxsKjRVv7Gn5yevOaX67Xw"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-city me-1"></i>Racine</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h30 - 22h30</span>
+                            <span class="agenda-badge agenda-exclusive">coloniale </span>
+                            <h4 class="agenda-title">L'administration coloniale face à l'inéluctable</h4>
+                            <p class="agenda-description">Nous décryptons les mécanismes de contrôle de l'époque et la
+                                manière dont le pouvoir colonial a tenté, en vain, de freiner l'aspiration à la liberté.
+                                Entre répression et concessions tardives, ce récit historique montre comment la
+                                politique congolaise est née d'une résistance acharnée, forgeant un tempérament national
+                                qui refuse, encore aujourd'hui en 2026, toute forme de dictat extérieur.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2TiohmDi1wrGP7orzqDcZ0QYodhYaTXmocQ&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-city me-1"></i> Coloniale</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Mardi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card highlight floating-card">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>12h30 - 13h30</span>
+                            <span class="agenda-badge agenda-exclusive"> L'Indépendance et l'Ère de la IIe République
+                                (1960 - 1990) </span>
+                            <h4 class="agenda-title">Mobutu et la construction de l'État-Nation</h4>
+
+                            <p class="agenda-description">En 1965, le coup d'État du général Mobutu instaure un régime
+                                fort basé sur le concept d'"Authenticité". Nous étudions comment le passage du Congo au
+                                Zaïre a servi à cimenter l'unité nationale à travers un parti unique, le MPR. C’est
+                                l'ère de la personnalisation du pouvoir, où le Zaïre devient une pièce maîtresse de la
+                                guerre froide, naviguant entre influence occidentale et leadership africain.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://www.kbs-rdc.com/wp-content/uploads/2024/05/DU-29-07.jpg"
+                                    class="speaker-avatar" alt="doudou">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-line me-1"></i> Indépendance</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>14h30 - 15h30</span>
+                            <span class="agenda-badge"> L'Indépendance et l'Ère de la IIe République
+                                1960 - 1990</span>
+                            <h4 class="agenda-title">L'usure du pouvoir et le vent du changement</h4>
+                            <p class="agenda-description">À la fin des années 80, le système Mobutu s'essouffle face à
+                                la crise économique et aux pressions démocratiques mondiales. Nous revenons sur le
+                                discours historique du 24 avril 1990 annonçant le multipartisme et la tenue de la
+                                Conférence Nationale Souveraine. Ce moment de "palabre nationale" reste le socle de la
+                                culture politique congolaise actuelle, où le débat contradictoire a enfin trouvé sa
+                                place.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://www.mwindacongo.com/uploads/actualites/1754558821_rdc-vers-lorganisation-effective-dun-dialogue-national-inclusif-sous-la-houlette-de-kinshasa.jpg"
+                                    class="speaker-avatar" alt="dialogue">
+                                <span class="speaker-name">Animé par Hon Eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-europe me-1"></i>
+                                    indépendance</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h30 - 21h30</span>
+                            <span class="agenda-badge">IIe République 1960 - 1990</span>
+                            <h4 class="agenda-title">Les espoirs déçus et l'accession à la souveraineté</h4>
+                            <p class="agenda-description">Le 30 juin 1960 marque la naissance de la République, mais
+                                plonge immédiatement le pays dans une crise constitutionnelle sans précédent. Cette
+                                émission analyse la rupture entre Kasa-Vubu et Lumumba, l'assassinat tragique de ce
+                                dernier, et les sécessions du Katanga et du Sud-Kasaï qui ont menacé de faire
+                                disparaître l'État congolais avant même son premier anniversaire.</p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNYdl92hE3Frnl44X_W9SvnP_mBCTNgDtkug&s"
+                                    class="speaker-avatar" alt="culture">
+                                <span class="speaker-name">Animé par Hon. eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-europe me-1"></i> Musique </span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Mercredi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h30</span>
+                            <span class="agenda-badge agenda-live">Transitions</span>
+                            <h4 class="agenda-title">Les Grandes Transitions et les Guerres (1991 - 2018)
+                            </h4>
+
+                            <p class="agenda-description">La chute du "Léopard" et l'entrée de l'AFDL. Cette émission
+                                retrace la fin de l'ère Mobutu et la prise de pouvoir de Laurent-Désiré Kabila en 1997.
+                                Nous analysons le changement radical de paradigme politique, marqué par l'influence des
+                                pays voisins et le début de conflits régionaux complexes qui ont meurtri l'Est du pays,
+                                mais qui ont aussi réaffirmé l'attachement viscéral des Congolais à l'intégrité de leur
+                                territoire.
+                            </p>
+
+                            <div class="agenda-speaker">
+                                <img src="https://photos.radiookapi.net/picture/20240722064111094423_WhatsApp_Image_2024-07-21_at_21.55.54_1.jpeg?imgmax=1200"
+                                    class="speaker-avatar" alt="eliezer">
+                                <span class="speaker-name">Animé par son excellence </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i
+                                        class="fas fa-globe-americas me-1"></i>Transition</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h40 - 22h40</span>
+                            <span class="agenda-badge agenda-live">Trasition</span>
+                            <h4 class="agenda-title">Le dialogue inter-congolais et le partage du pouvoir.</h4>
+                            <p class="agenda-description">Après l'assassinat de L.D. Kabila en 2001, son fils Joseph
+                                Kabila initie une période de transition originale dite "1+4". Nous décryptons les
+                                accords de Sun City qui ont permis d'unifier l'administration et l'armée, débouchant sur
+                                la Constitution de 2006, socle de la IIIe République. Ce fut une école de compromis
+                                politique sans précédent dans l'histoire des Grands Lacs.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR5EKn_vrjWGHWT2YJeFqd9zJwbQdMydEQsA&s"
+                                    class="speaker-avatar" alt="ntambwe">
+                                <span class="speaker-name">Animé par meya</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i
+                                        class="fas fa-globe-americas me-1"></i>Transition</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h50 - 23h50</span>
+                            <span class="agenda-badge agenda-live">Alternance</span>
+                            <h4 class="agenda-title">La conquête de l'alternance pacifique. </h4>
+                            <p class="agenda-description">
+                                Nous revisitons les années de tension électorale (2011-2018) marquées par une société
+                                civile de plus en plus vigilante. Le point d'orgue de ce récit est l'élection de
+                                décembre 2018, marquant la première passation de pouvoir pacifique entre un président
+                                sortant et un opposant, Félix Tshisekedi, ouvrant une nouvelle ère de normalisation
+                                institutionnelle en RDC.
+                            </p>
+
+
+
+
+                            <div class="agenda-speaker">
+                                <img src="https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2023/12/22/jad20231222-decryptage-rdc-est-crise-securitaire.jpg"
+                                    class="speaker-avatar" alt="natmbwe">
+                                <span class="speaker-name">Animé par meya</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-americas me-1"></i>
+                                    Alternance</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Jeudi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h00</span>
+                            <span class="agenda-badge agenda-exclusive"> Noveau congo</span>
+                            <h4 class="agenda-title">Le Nouveau Congo et les Enjeux Sécuritaires (2019 - 2025) </h4>
+                            <p class="agenda-description">
+                                <b>Le renforcement de l'État de droit</b>
+                                Sous le premier et le début du second mandat de
+                                Félix Tshisekedi, l'accent est mis sur la lutte contre l'impunité et la corruption.
+                                Cette émission analyse les grands procès financiers, la restructuration de l'appareil
+                                judiciaire et l'indépendance croissante de la CENI. Nous explorons comment ces réformes
+                                tentent de redonner confiance au citoyen congolais envers ses dirigeants.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1APplVFsd3hMbFft5dnhMSjuLVBIfHgGUAQ&s"
+                                    class="speaker-avatar" alt="ntambwe">
+                                <span class="speaker-name">Animé par Pierre Martin</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i> Nouveau congo
+                                </span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h00 - 22h00</span>
+                            <span class="agenda-badge agenda-exclusive">Nouveau congo</span>
+                            <h4 class="agenda-title">Le défi de la paix à l'Est</h4>
+                            <p class="agenda-description">La politique congolaise de ces dernières années est
+                                indissociable de la crise sécuritaire provoquée par des groupes armés comme le M23. Nous
+                                décryptons la stratégie diplomatique et militaire du gouvernement, le basculement vers
+                                une posture de défense plus agressive et l'appel à la mobilisation nationale. C'est une
+                                période de "politique de guerre" où l'unité nationale devient le principal rempart
+                                contre la balkanisation.
+                            </p>
+
+
+
+
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/LZtiwF_Lies/maxresdefault.jpg" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Meya osee</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i> Nouveau Congo</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h00 - 23h00</span>
+                            <span class="agenda-badge agenda-exclusive">Nouveau congo </span>
+                            <h4 class="agenda-title">La diplomatie climatique et économique. </h4>
+                            <p class="agenda-description"> En 2024 et 2025, la RDC s'est affirmée comme "Pays Solution".
+                                Nous expliquons comment le gouvernement utilise désormais le cobalt et le bassin du
+                                Congo comme leviers politiques sur la scène internationale. La politique n'est plus
+                                seulement intérieure ; elle devient une négociation mondiale pour une juste rémunération
+                                des ressources congolaises au profit du développement national.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.redd.it/jp2afdxvcyae1.png" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Pierre Martin</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i>Nouvea Congo</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Vendredi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>19h00 - 21h00</span>
+                            <span class="agenda-badge agenda-live">Souveraineté et Futur</span>
+                            <h4 class="agenda-title">Consolidation démocratique et décentralisation. </h4>
+                            <p class="agenda-description">
+                                En ce mois de janvier 2026, l'enjeu majeur est l'efficacité des institutions
+                                provinciales. Cette émission fait le bilan de la gestion des 26 provinces : la
+                                décentralisation a-t-elle tenu ses promesses ? Nous interrogeons la vitalité du débat
+                                parlementaire actuel et la préparation des futures échéances électorales, garantissant
+                                la pérennité de l'alternance démocratique.
+
+                            </p>
+
+
+
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlbD-N2FH9CYPOdBX77rk86oiWQO_8-F9HxA&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i> souveraineté</span>
+                                <a href="rendez-vous.html" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>19h00 - 21h00</span>
+                            <span class="agenda-badge agenda-live">Souveraineté et Futur</span>
+                            <h4 class="agenda-title">La jeunesse, nouveau moteur politique</h4>
+                            <p class="agenda-description">
+                                En 2026, la démographie congolaise impose ses règles. Nous donnons la parole aux jeunes
+                                leaders et aux mouvements citoyens qui bousculent les vieux partis. De l'activisme
+                                digital aux réformes de l'éducation, nous analysons comment cette nouvelle génération
+                                redéfinit les priorités politiques du pays, exigeant plus de transparence et de
+                                résultats immédiats dans la vie quotidienne.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://deskeco.com/sites/default/files/styles/1024x578/public/2019-10/okapi.jpg?itok=wx4F52V4"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Sophie </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i> Souveraineté</span>
+                                <a href="login.html" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h00 - 23h00</span>
+                            <span class="agenda-badge agenda-live">souveraineté et avenir </span>
+                            <h4 class="agenda-title">Le Congo face à son destin de géant</h4>
+                            <p class="agenda-description">
+                                Pour clore cette semaine, nous débattons de la vision "Congo 2030". Quels sont les
+                                piliers de la souveraineté en 2026 ? Entre industrialisation locale des minerais et
+                                autonomie énergétique (Grand Inga), la politique congolaise se projette vers
+                                l'émergence. Nous terminons sur cet espoir d'un État fort, capable de protéger ses
+                                citoyens et de redevenir le véritable moteur du développement de tout le continent
+                                africain.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWrRLIpv3X5A40dKJPByWo1H3jBUJp00y4Pg&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par osee</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i>Actualité</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouton pour voir tout l'agenda -->
+            <div class="text-center mt-5">
+                <button id="showAllAgenda" class="btn btn-elegant px-5"><i class="fas fa-calendar-alt me-2"></i>Voir
+                    l'agenda complet de la semaine</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Navigation rapide -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Replay</a></li>
+                        <li><a href="login.html"><i class="fas fa-chevron-right me-2"></i>Mon compte</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Plan du site</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope me-3"></i>tokomiwapi@gmail.com</li>
+                        <li><i class="fas fa-phone me-3"></i> +21655550359</li>
+                        <li><i class="fas fa-headset me-3"></i> Support technique</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm mt-3">
+                        <i class="fas fa-comment-dots me-2"></i>Formulaire de contact
+                    </a>
+                </div>
+
+                <!-- Mentions légales -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Mentions légales</a></li>
+                        <li><a href="#"><i class="fas fa-universal-access me-2"></i>Accessibilité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                    <div class="app-download mt-4">
+                        <p class="mb-2">Téléchargez notre app</p>
+                        <div class="d-flex">
+                            <a href="#" class="btn btn-dark btn-sm me-2">
+                                <i class="fab fa-apple me-1"></i> App Store
+                            </a>
+                            <a href="#" class="btn btn-dark btn-sm">
+                                <i class="fab fa-google-play me-1"></i> Play Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Footer bottom -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3"></i>
+                        <div>
+                            <div class="brand-text">Tokomi <span class="highlight">Wapi</span>TV</div>
+                            <p class="footer-copyright mb-0">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="language-selector mt-3 mt-md-0">
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option selected>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>العربية</option>
+                        </select>
+                        <button class="btn btn-link btn-sm text-light" id="backToTop">
+                            <i class="fas fa-arrow-up me-1"></i>Retour en haut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="programme.js"></script>
+
+</body>
+
+</html>

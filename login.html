@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokomi--Wapi--TV</title>
+
+    <!-- Bootstrap 5 avec thème light -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="contact.login.css">
+
+</head>
+
+<body>
+    <!-- Background animé -->
+    <div class="bg-animated"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title animate-fade-in-up">
+                L'Excellence de Notre Chaîne
+            </h1>
+            <p class="hero-subtitle animate-fade-in-up delay-1">
+                Accédez instantanément à notre collection premium de contenus exclusifs.
+                Aucune authentification requise pour commencer votre expérience d'élite.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section Authentification -->
+    <div class="auth-cards-container">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Option 1: Accès Instantané (Par défaut) -->
+                <div class="col-lg-6">
+                    <div class="auth-card featured animate-fade-in-up delay-1">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 class="card-title">Accès Instantané</h3>
+                            <p class="card-subtitle">Commencez sans attendre</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="badge-premium">
+                                <i class="fas fa-star me-2"></i>RECOMMANDÉ
+                            </div>
+
+                            <p class="text-light mb-4">
+                                Profitez immédiatement de notre sélection de contenus gratuits.
+                                Aucune création de compte nécessaire.
+                            </p>
+
+                            <div class="feature-list">
+                                <li>Accès instantané aux contenus gratuits</li>
+                                <li>Navigation complète sans restrictions</li>
+                                <li>Interface premium optimisée</li>
+                                <li>Aucune donnée personnelle requise</li>
+                                <li>Qualité vidéo HD automatique</li>
+                            </div>
+
+                            <button class="btn-premium w-100 mb-3" onclick="startFreeAccess()">
+                                <i class="fas fa-play me-2"></i>
+                                COMMENCER MAINTENANT
+                            </button>
+
+                            <p class="text-center text-gray small">
+                                Vous pouvez créer un compte plus tard pour sauvegarder vos préférences
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Option 2: Complet (Inscription/Connexion) -->
+                <div class="col-lg-6">
+                    <div class="auth-card animate-fade-in-up delay-2">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <h3 class="card-title">Expérience Complète</h3>
+                            <p class="card-subtitle">Pour une personnalisation totale</p>
+                        </div>
+                        <div class="card-body">
+                            <!-- Onglets -->
+                            <div class="nav nav-pills mb-4" role="tablist">
+                                <button class="nav-link active w-50" id="login-tab" data-bs-toggle="pill"
+                                    data-bs-target="#login">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Connexion
+                                </button>
+                                <button class="nav-link w-50" id="register-tab" data-bs-toggle="pill"
+                                    data-bs-target="#register">
+                                    <i class="fas fa-user-plus me-2"></i>Inscription
+                                </button>
+                            </div>
+
+                            <div class="tab-content">
+                                <!-- Connexion -->
+                                <div class="tab-pane fade show active" id="login" role="tabpanel">
+                                    <form id="loginForm">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-envelope"></i>
+                                                Email ou Téléphone
+                                            </label>
+                                            <input type="text" class="form-control" placeholder="votre@email.com"
+                                                required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-lock"></i>
+                                                Mot de passe
+                                            </label>
+                                            <input type="password" class="form-control" placeholder="Votre mot de passe"
+                                                required>
+                                        </div>
+
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                                            <label class="form-check-label" for="rememberMe">
+                                                Se souvenir de moi
+                                            </label>
+                                            <a href="#" class="text-primary float-end small">Mot de passe oublié ?</a>
+                                        </div>
+
+                                        <button type="submit" class="btn-premium w-100 mb-3">
+                                            <i class="fas fa-sign-in-alt me-2"></i>
+                                            SE CONNECTER
+                                        </button>
+                                    </form>
+
+                                    <div class="separator">
+                                        <span>Ou continuer avec</span>
+                                    </div>
+
+                                    <div class="social-buttons">
+                                        <button class="social-btn google">
+                                            <i class="fab fa-google"></i>
+                                            Google
+                                        </button>
+                                        <button class="social-btn facebook">
+                                            <i class="fab fa-facebook-f"></i>
+                                            Facebook
+                                        </button>
+                                        <button class="social-btn twitter">
+                                            <i class="fab fa-twitter"></i>
+                                            Twitter
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Inscription -->
+                                <div class="tab-pane fade" id="register" role="tabpanel">
+                                    <form id="registerForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-user"></i>
+                                                        Prénom
+                                                    </label>
+                                                    <input type="text" class="form-control" placeholder="Votre prénom"
+                                                        required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-user"></i>
+                                                        Nom
+                                                    </label>
+                                                    <input type="text" class="form-control" placeholder="Votre nom"
+                                                        required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-envelope"></i>
+                                                Email
+                                            </label>
+                                            <input type="email" class="form-control" placeholder="votre@email.com"
+                                                required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-phone"></i>
+                                                Téléphone (optionnel)
+                                            </label>
+                                            <input type="tel" class="form-control" placeholder="+216 55 555 555">
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-lock"></i>
+                                                        Mot de passe
+                                                    </label>
+                                                    <input type="password" class="form-control"
+                                                        placeholder="Mot de passe" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-lock"></i>
+                                                        Confirmation
+                                                    </label>
+                                                    <input type="password" class="form-control" placeholder="Confirmer"
+                                                        required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox" id="acceptTerms" required>
+                                            <label class="form-check-label small" for="acceptTerms">
+                                                J'accepte les
+                                                <a href="#" class="text-primary">conditions d'utilisation</a>
+                                                et la
+                                                <a href="#" class="text-primary">politique de confidentialité</a>
+                                            </label>
+                                        </div>
+
+                                        <button type="submit" class="btn-premium w-100 mb-3">
+                                            <i class="fas fa-user-plus me-2"></i>
+                                            CRÉER MON COMPTE
+                                        </button>
+                                    </form>
+
+                                    <div class="separator">
+                                        <span>Ou s'inscrire avec</span>
+                                    </div>
+
+                                    <div class="social-buttons">
+                                        <button class="social-btn google">
+                                            <i class="fab fa-google"></i>
+                                            Google
+                                        </button>
+                                        <button class="social-btn facebook">
+                                            <i class="fab fa-facebook-f"></i>
+                                            Facebook
+                                        </button>
+                                        <button class="social-btn twitter">
+                                            <i class="fab fa-twitter"></i>
+                                            Twitter
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ================================
+        // SYSTÈME D'AUTHENTIFICATION LiveTV
+        // ================================
+
+        // Objet principal qui gère tout le système d'authentification
+        const LiveTV = {
+
+            // Stocke l'utilisateur actuellement connecté
+            currentUser: null,
+
+            // =====================
+            // INITIALISATION GLOBALE
+            // =====================
+            init() {
+                // Message stylé dans la console pour confirmer le démarrage
+                console.log(
+                    '%c📺 Tokomi Wapi TV - Auth System Ready',
+                    'color:#5D5FEF;font-size:16px;font-weight:bold;'
+                );
+
+                // Mise en place des événements (formulaires, boutons, etc.)
+                this.setupEventListeners();
+
+                // Vérification s'il existe déjà une session utilisateur
+                this.checkSession();
+            },
+
+            // =====================
+            // VÉRIFICATION SESSION
+            // =====================
+            checkSession() {
+                // Récupère l'utilisateur sauvegardé dans le localStorage
+                const savedUser = localStorage.getItem('tokomi_wapi_user');
+
+                // Si un utilisateur existe, on le recharge en mémoire
+                if (savedUser) {
+                    this.currentUser = JSON.parse(savedUser);
+                }
+            },
+
+            // =====================
+            // CONNEXION UTILISATEUR
+            // =====================
+            login(email, password) {
+
+                // Simulation d'une connexion réussie
+                this.currentUser = {
+                    id: Date.now(),                 // ID unique basé sur le temps
+                    firstName: 'Jean',              // Prénom fictif
+                    lastName: 'Dupont',             // Nom fictif
+                    email,                          // Email entré par l'utilisateur
+                    subscription: 'premium',        // Type d'abonnement
+                    isGuest: false,                 // Ce n'est pas un invité
+                    avatar: 'https://randomuser.me/api/portraits/men/32.jpg'
+                };
+
+                // Sauvegarde de l'utilisateur dans le navigateur
+                localStorage.setItem(
+                    'tokomi_wapi_user',
+                    JSON.stringify(this.currentUser)
+                );
+
+                // Message de bienvenue à l'utilisateur
+                this.showMessage(
+                    `Bienvenue ${this.currentUser.firstName} 🎉 Redirection en cours...`,
+                    'success'
+                );
+
+                // Redirection vers la page principale après 1.2s
+                setTimeout(() => {
+                    window.location.href = "rendez-vous.html";
+                }, 1200);
+            },
+
+            // =====================
+            // INSCRIPTION UTILISATEUR
+            // =====================
+            register(userData) {
+
+                // Création simulée du compte utilisateur
+                this.currentUser = {
+                    id: Date.now(),                   // ID unique
+                    firstName: userData.firstName,    // Prénom saisi
+                    lastName: userData.lastName,      // Nom saisi
+                    email: userData.email,            // Email saisi
+                    subscription: 'free',             // Compte gratuit par défaut
+                    isGuest: false,                   // Pas un invité
+                    avatar: `https://randomuser.me/api/portraits/${Math.random() > 0.5 ? 'men' : 'women'
+                        }/${Math.floor(Math.random() * 50)}.jpg`
+                };
+
+                // Sauvegarde du nouvel utilisateur
+                localStorage.setItem(
+                    'tokomi_wapi_user',
+                    JSON.stringify(this.currentUser)
+                );
+
+                // Message de succès après création du compte
+                this.showMessage(
+                    `<h5>🎉 Compte créé avec succès !</h5>
+             <p class="mb-0">Veuillez vous connecter.</p>`,
+                    'success'
+                );
+
+                // Bascule automatique vers l'onglet login
+                setTimeout(() => {
+
+                    // Bouton de l'onglet connexion
+                    const loginTabBtn = document.getElementById("login-tab");
+
+                    // Activation de l'onglet connexion
+                    if (loginTabBtn) {
+                        new bootstrap.Tab(loginTabBtn).show();
+                    }
+
+                    // Pré-remplissage de l'email dans le formulaire login
+                    const loginForm = document.getElementById("loginForm");
+                    if (loginForm) {
+                        loginForm.querySelector('input[type="text"]').value = userData.email;
+                    }
+
+                    // Réinitialisation du formulaire d'inscription
+                    document.getElementById("registerForm")?.reset();
+
+                }, 1200);
+            },
+
+            // =====================
+            // ACCÈS GRATUIT INVITÉ
+            // =====================
+            startFreeAccess() {
+
+                // Création d'un utilisateur invité
+                this.currentUser = {
+                    id: 'guest_' + Date.now(),   // ID invité unique
+                    firstName: 'Invité',         // Nom par défaut
+                    lastName: '',
+                    email: '',
+                    subscription: 'guest',       // Type invité
+                    isGuest: true,               // Marqué comme invité
+                    avatar: ''
+                };
+
+                // Sauvegarde de l'invité
+                localStorage.setItem(
+                    'tokomi_wapi_user',
+                    JSON.stringify(this.currentUser)
+                );
+
+                // Message d'information pour l'accès gratuit
+                this.showMessage(
+                    `Bienvenue invité ! 🎬 Accès aux contenus gratuits activé.`,
+                    'info'
+                );
+
+                // Redirection vers la page principale
+                setTimeout(() => {
+                    window.location.href = "rendez-vous.html";
+                }, 1200);
+            },
+
+            // =====================
+            // GESTION DES ÉVÉNEMENTS
+            // =====================
+            setupEventListeners() {
+
+                // Formulaire de connexion
+                document.getElementById("loginForm")?.addEventListener("submit", e => {
+
+                    // Empêche le rechargement de la page
+                    e.preventDefault();
+
+                    // Récupération des valeurs email et mot de passe
+                    const email = e.target[0].value;
+                    const password = e.target[1].value;
+
+                    // Vérification des champs avant connexion
+                    if (email && password) {
+                        this.login(email, password);
+                    }
+                });
+
+                // Formulaire d'inscription
+                document.getElementById("registerForm")?.addEventListener("submit", e => {
+
+                    // Empêche le rechargement de la page
+                    e.preventDefault();
+
+                    // Récupération des données utilisateur
+                    const userData = {
+                        firstName: e.target[0].value,
+                        lastName: e.target[1].value,
+                        email: e.target[2].value,
+                        phone: e.target[3].value,
+                        password: e.target[4].value
+                    };
+
+                    // Vérification minimale avant inscription
+                    if (userData.firstName && userData.lastName && userData.email) {
+                        this.register(userData);
+                    }
+                });
+
+                // Bouton d'accès gratuit
+                const freeAccessBtn = document.querySelector('.btn-premium[onclick]');
+                if (freeAccessBtn) {
+                    freeAccessBtn.addEventListener('click', (e) => {
+
+                        // Vérifie l'attribut onclick
+                        if (e.target.getAttribute('onclick') === 'startFreeAccess()') {
+                            this.startFreeAccess();
+                        }
+                    });
+                }
+            },
+
+            // =====================
+            // AFFICHAGE DES MESSAGES
+            // =====================
+            showMessage(text, type = "info") {
+
+                // Conteneur des messages
+                let container = document.getElementById("messageContainer");
+
+                // Création du conteneur s'il n'existe pas
+                if (!container) {
+                    container = document.createElement("div");
+                    container.id = "messageContainer";
+                    container.style.cssText = `
+                position:fixed;
+                top:20px;
+                right:20px;
+                z-index:9999;
+                width:350px;
+            `;
+                    document.body.appendChild(container);
+                }
+
+                // Création de l'alerte
+                const alert = document.createElement("div");
+                alert.className = "alert alert-custom alert-dismissible fade show";
+
+                // Style dynamique selon le type de message
+                alert.style.cssText = `
+            background:${type === "success"
+                        ? "linear-gradient(135deg,#10B981,#059669)"
+                        : "linear-gradient(135deg,#5D5FEF,#4F46E5)"};
+            color:#fff;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,.1);
+        `;
+
+                // Contenu HTML du message
+                alert.innerHTML = `
+            <div class="d-flex align-items-center">
+                <i class="fas fa-${type === "success" ? "check-circle" : "info-circle"} me-3"></i>
+                <div>${text}</div>
+                <button class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+
+                // Ajout du message à l'écran
+                container.appendChild(alert);
+
+                // Suppression automatique après 4 secondes
+                setTimeout(() => {
+                    alert.classList.remove("show");
+                    setTimeout(() => alert.remove(), 300);
+                }, 4000);
+            }
+        };
+
+        // =====================
+        // FONCTION GLOBALE INVITÉ
+        // =====================
+
+        // Permet d'appeler l'accès gratuit depuis le HTML
+        function startFreeAccess() {
+            LiveTV.startFreeAccess();
+        }
+
+        // =====================
+        // LANCEMENT AU CHARGEMENT
+        // =====================
+
+        // Initialise le système une fois le DOM chargé
+        document.addEventListener("DOMContentLoaded", () => {
+            LiveTV.init();
+        });
+
+    </script>
+</body>
+
+</html>

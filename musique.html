@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme Politique | Tokomi wapi Tv</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="programme.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-landmark"></i> Tokomi Wapi Tv</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#emissions"><i class="fas fa-broadcast-tower me-1"></i>Émissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#animateurs"><i class="fas fa-users me-1"></i>Animateurs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#agenda"><i class="fas fa-calendar-alt me-1"></i>Agenda</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section Politique -->
+    <!-- Hero Section avec Carousel -->
+<section class="hero-section">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <!-- Indicateurs -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+        </div>
+        
+        <!-- Slides -->
+        <div class="carousel-inner">
+            <!-- Slide 1 - Politique -->
+            <div class="carousel-item active">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/BfQFvR03NTU/mqdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">POLITIQUE</div>
+                        <h1 class="hero-title">Les Grands Débats de l'Année 2026</h1>
+                        <p class="hero-subtitle">Analyse exclusive des enjeux politiques qui façonnent notre avenir</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-play-circle me-2"></i> Voir le débat
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 - Sport -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/JH0HfUP10qs/sddefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">SPORT</div>
+                        <h1 class="hero-title">Championnat National 2026</h1>
+                        <p class="hero-subtitle">Suivez en direct les matchs décisifs de la saison</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-tv me-2"></i> Regarder en direct
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 - Culture -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                 url('https://i.ytimg.com/vi/AYMIhhVNeMo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA2zeptRMXRt5KD6ZbUv2vBd1wjng');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">CULTURE</div>
+                        <h1 class="hero-title">Festival des Arts Contemporains</h1>
+                        <p class="hero-subtitle">Découvrez les talents émergents de la scène artistique</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-ticket-alt me-2"></i> Réserver maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4 - Musique -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('https://i.ytimg.com/vi/eU9dcY5IcSg/maxresdefault.jpg');">
+                    <div class="carousel-caption">
+                        <div class="hero-tag">MUSIQUE</div>
+                        <h1 class="hero-title">Concert Exclusif en Streaming</h1>
+                        <p class="hero-subtitle">Vivez l'expérience musicale depuis chez vous</p>
+                        <a href="#" class="hero-btn">
+                            <i class="fas fa-music me-2"></i> Écouter maintenant
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contrôles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+    </div>
+</section>
+
+
+
+
+
+    <!-- Programme Principal -->
+    <div class="container">
+        <section id="emissions" class="programme-principal">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Nos Rendez-vous de la Musique </h2>
+                <p class="text-muted">L'Âge d'Or du Zaïre (Années 1970) <br>La période entre 1967 et 1974 est considérée
+                    comme l'âge d'or du football congolais.</p>
+            </div>
+            <div class="row g-4">
+
+
+
+                <!-- Émission 1 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://i.ytimg.com/vi/0anqbubmKmQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAolS1ovzUMWLb4AhKjx88fUUuc6w"
+                                class="programme-img" alt="Forum Culurel">
+                            <span class="programme-category"><i class="fas fa-microphone me-1"></i> Histoire</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">L'Âme de la Nation Introduction </h3>
+                            <p class="programme-description-elegant">
+                                <b>La Rumba, notre patrimoine universel</b> Inscrite à l'UNESCO, la Rumba Congolaise est
+                                bien plus qu'un genre musical : c'est un langage, une thérapie et un symbole d'unité. En
+                                2026, elle continue de se réinventer, portant la voix du Congo des berges du fleuve
+                                jusqu'aux scènes les plus prestigieuses du monde.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>14h00-15h30</div>
+                                <div class="programme-host">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/NTAMBWE_MPOSHI_CHARMANT_ELIEZER.jpg"
+                                        class="host-avatar" alt="Animateur">
+                                    <span>Son Excellence eliezer Tambwe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Émission 2 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://www.ccimsf.com/images/2025_MSF_logo_(250x250).png" class="programme-img"
+                                alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Musique </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Une créativité sans frontières.</h3>
+                            <p class="programme-description-elegant">
+
+                                Du Ndombolo effréné à la Rumba-Trap moderne, la jeunesse congolaise brise les codes. Nos
+                                artistes ne se contentent pas de chanter ; ils peignent le quotidien, célèbrent l'amour
+                                et dénoncent les injustices avec une poésie que seul le Lingala sait porter.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>15h40 - 16h40</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Émission 3 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://african-creative.net/hero_slide3.jpg" class="programme-img"
+                                alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Zaîre</span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Vibrer au rythme de Kinshasa</h3>
+                            <p class="programme-description-elegant">
+                                Plongez dans l'effervescence des studios et des maquis. Ici, la musique est une religion
+                                et chaque note est une célébration de la vie. Découvrez les légendes qui ont tracé la
+                                voie et les nouveaux visages qui feront vibrer la planète demain.
+                            </p>
+
+
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>17h00 - 18h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Émission 4 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2013/12/09/520e593004b23a7bd9ca2d0624b8e592001ae031.jpg"
+                                class="programme-img" alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Échos de la Rumba
+                            </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant"> L'histoire des grands maîtres</h3>
+                            <p class="programme-description-elegant"> Un voyage dans le temps pour redécouvrir les
+                                pépites de l'époque O.K. Jazz et African Fiesta. Nous analysons les textes profonds de
+                                Luambo Makiadi et la douceur mélodique de Tabu Ley Rochereau, piliers de notre identité.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>18h00 - 19h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Émission 5-->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://f4.bcbits.com/img/a2453192419_10.jpg" class="programme-img"
+                                alt="Interview Exclusive">
+                            <span class="programme-category"><i class="fas fa-user-tie me-1"></i>Echos de la Musique
+                            </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">Le décryptage des classiques</h3>
+                            <p class="programme-description-elegant">
+                                Chaque semaine, nous isolons une chanson mythique pour en expliquer le contexte
+                                politique et social. Comprendre la Rumba, c'est comprendre l'histoire de la RDC, ses
+                                joies comme ses douleurs, à travers le prisme de la mélodie.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>19h00 - 20h00</div>
+                                <div class="programme-host">
+                                    <img src="https://i.ytimg.com/vi/oDx1SvrzAbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCjIllbJZaud5TDY_xfDIO2DTnLVA"
+                                        class="host-avatar" alt="Animatrice">
+                                    <span>Arcene</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Émission 6 -->
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="programme-card-elegant">
+                        <div class="programme-img-container">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdJXLSlFN4V-oirPGgyBHzDBpX9nFBZJFcRA&s"
+                                class="programme-img" alt="Analyse Internationale">
+                            <span class="programme-category"><i class="fas fa-globe-europe me-1"></i>Echos de la Musique
+                            </span>
+                        </div>
+                        <div class="programme-content-elegant">
+                            <h3 class="programme-title-elegant">La transmission aux nouvelles générations</h3>
+                            <p class="programme-description-elegant">
+                                Comment les jeunes artistes de 2026 s'approprient-ils cet héritage ? Entretiens avec des
+                                musicologues et des arrangeurs pour voir comment la guitare congolaise, si particulière,
+                                traverse les âges sans prendre une ride.
+                            </p>
+                            <div class="programme-meta-elegant">
+                                <div class="programme-time"><i class="fas fa-clock me-2"></i>20h00 - 21h00</div>
+                                <div class="programme-host">
+                                    <img src="https://lecorrespondant.cd/glis_c/lecorrespondant/20241102083023_WhatsAppImage2024-11-02at08.26.15.jpeg"
+                                        class="host-avatar" alt="Animateur">
+                                    <span>Eliezr Tambwe</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+        <!-- Section Animateurs -->
+        <section id="animateurs" class="animateurs-section fade-in">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="mb-3">Nos Animateurs</h2>
+                    <p class="text-muted">Des journalistes et experts reconnus pour leur expertise politique</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1xqDfW-a6rEDLIjo34TFeO6s4l_eFrMlQsA&s"
+                                class="animateur-avatar" alt="Pierre Martin">
+                            <h4 class="animateur-name">Hon. Eliezer Tambwe </h4>
+                            <div class="animateur-role">le Directeur président de la Chaine</div>
+                            <p class="small">Actuel ministre de l'ancien Combattant</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/Hq-S9XKKx5w/hqdefault.jpg" class="animateur-avatar"
+                                alt="Sophie Laurent">
+                            <h4 class="animateur-name">Arsen </h4>
+                            <div class="animateur-role">Journaliste D'investigation</div>
+                            <p class="small">Spécialiste des relations sur terrain. </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/xLPn2pZ9mLE/maxresdefault.jpg" class="animateur-avatar"
+                                alt="Thomas Dubois">
+                            <h4 class="animateur-name">Thomas </h4>
+                            <div class="animateur-role">Analyste Géopolitique</div>
+                            <p class="small">Auteur de plusieurs ouvrages sur la géopolitique.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="animateur-card">
+                            <img src="https://i.ytimg.com/vi/njVcX4fTvvY/sddefault.jpg" class="animateur-avatar"
+                                alt="Marie Moreau">
+                            <h4 class="animateur-name">Marie </h4>
+                            <div class="animateur-role">Éditorialiste Politique</div>
+                            <p class="small">Éditorialiste primée, spécialiste des élections et des systèmes politiques.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section Émissions Spéciales -->
+        <section class="emissions-speciales fade-in">
+            <div class="text-center mb-5">
+                <h2 class="mb-3">Émissions Spéciales</h2>
+                <p class="text-muted">Programmes événementiels et reportages exclusifs</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-vote-yea"></i>
+                        </div>
+                        <h4> Le rythme qui fait bouger l'Afrique</h4>
+                        <p>Gros plan sur les sonorités qui enflamment les pistes de danse. De Fally Ipupa à Ferré Gola,
+                            en passant par la scène montante de la musique urbaine, nous suivons l'évolution du "beat"
+                            congolais en 2026
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-microphone-alt"></i>
+                        </div>
+                        <h4> Coulisses de studios</h4>
+                        <p> Nous entrons là où la magie opère. Reportages chez les producteurs de Kinshasa et de
+                            Lubumbashi pour découvrir comment les machines modernes fusionnent avec les percussions
+                            traditionnelles pour créer les tubes de demain </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="special-card">
+                        <div class="special-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Le phénomène des clips</h4>
+                        <p>À l'ère du visuel, l'esthétique compte autant que le son. Analyse des tendances de la mode
+                            dans les clips et de l'influence de la Sape sur l'image des artistes congolais à
+                            l'international.
+                        </p>
+                        <a href="#" class="btn btn-outline-elegant mt-3">Découvrir</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <!-- SECTION AGENDA AVEC CARTES STYLISÉES -->
+        <section id="agenda" class="agenda-section fade-in">
+            <div class="agenda-header">
+                <h2>agenda des émissions de football </h2>
+                <p class="text-muted">Programme détaillé de la semaine - Ne manquez aucun de nos rendez-vous</p>
+            </div>
+
+            <!-- Navigation des jours -->
+            <div class="agenda-nav">
+                <div class="agenda-nav-item active" data-day="lundi">
+                    <div class="nav-day">15</div>
+                    <div class="nav-weekday">LUNDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="mardi">
+                    <div class="nav-day">16</div>
+                    <div class="nav-weekday">MARDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="mercredi">
+                    <div class="nav-day">17</div>
+                    <div class="nav-weekday">MERCREDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="jeudi">
+                    <div class="nav-day">18</div>
+                    <div class="nav-weekday">JEUDI</div>
+                </div>
+                <div class="agenda-nav-item" data-day="vendredi">
+                    <div class="nav-day">19</div>
+                    <div class="nav-weekday">VENDREDI</div>
+                </div>
+            </div>
+
+            <!-- Cartes d'agenda -->
+            <div class="row g-4 agenda-cards-container">
+                <!-- Lundi -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h30</span>
+                            <span class="agenda-badge agenda-live">Histoire de la musique </span>
+                            <h4 class="agenda-title">L'Aube et l'Ère Coloniale 1940 - 1959</h4>
+                            <p class="agenda-description">
+                                <b>L'éveil des premiers studios</b> <br>
+                                Durant les dernières décennies de l'époque coloniale, Kinshasa (alors Léopoldville) voit
+                                naître ses premiers studios d'enregistrement comme Ngoma ou Opika. C'est le temps des
+                                pionniers comme Antoine Wendo Kolosoy avec son mythique "Marie-Louise". Cette émission
+                                explore comment les instruments traditionnels se sont mêlés à la guitare acoustique pour
+                                créer les prémices d'un son urbain unique, né de la rencontre entre les cultures rurales
+                                et l'effervescence des cités.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/wjszzWQSorY/maxresdefault.jpg" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Hon Eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-landmark me-1"></i> Musique </span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h30 - 22h30</span>
+                            <span class="agenda-badge agenda-exclusive">histoire</span>
+                            <h4 class="agenda-title">L'influence afro-cubaine et le métissage</h4>
+                            <p class="agenda-description"> Nous analysons l'arrivée des disques "GV" venus de Cuba, qui
+                                ont bouleversé l'oreille congolaise. Les musiciens locaux se réapproprient la rumba
+                                cubaine pour en faire une version plus lente, plus douce, chantée en Lingala. C'est
+                                l'époque où l'élégance vestimentaire commence à devenir un code social chez les
+                                musiciens, préfigurant l'importance de l'image qui marquera toute l'histoire de notre
+                                musique.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/3P0nuofi1X8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC6J3m5hxsKjRVv7Gn5yevOaX67Xw"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-city me-1"></i>Musique</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards" id="lundi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">15</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">LUNDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h30 - 22h30</span>
+                            <span class="agenda-badge agenda-exclusive">liberté de la Musique </span>
+                            <h4 class="agenda-title">La musique comme murmure de liberté</h4>
+                            <p class="agenda-description">Sous le régime colonial, la chanson devient un espace de
+                                résistance subtile. À travers des métaphores et des paraboles, les artistes commencent à
+                                chanter les aspirations du peuple. Nous reviendrons sur ces textes oubliés qui, entre
+                                deux notes de guitare, préparaient déjà les esprits à l'indépendance, faisant de la
+                                musique le premier vecteur de conscience nationale en RDC.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2TiohmDi1wrGP7orzqDcZ0QYodhYaTXmocQ&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-city me-1"></i> Liberté</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Mardi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card highlight floating-card">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>12h30 - 13h30</span>
+                            <span class="agenda-badge agenda-exclusive"> indépendance</span>
+                            <h4 class="agenda-title">L'Âge d'Or et l'Indépendance 1960 - 1979</h4>
+
+                            <p class="agenda-description">L'hymne de la liberté : Indépendance Cha-Cha. Le 30 juin 1960,
+                                le Grand Kallé et l'African Jazz offrent à l'Afrique son plus grand hymne de libération.
+                                Cette émission revient sur ce moment de bascule où la musique congolaise devient le
+                                symbole de la fierté d'un continent entier. Nous explorons comment la joie de
+                                l'indépendance a propulsé nos orchestres sur le devant de la scène internationale,
+                                faisant de Kinshasa la capitale musicale incontestée de l'Afrique.</p>
+                            <div class="agenda-speaker">
+                                <img src="https://www.kbs-rdc.com/wp-content/uploads/2024/05/DU-29-07.jpg"
+                                    class="speaker-avatar" alt="doudou">
+                                <span class="speaker-name">Animé par Arsen</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-line me-1"></i> Indépendance</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>14h30 - 15h30</span>
+                            <span class="agenda-badge">Age d'or </span>
+                            <h4 class="agenda-title">Le duel des géants : African Fiesta vs OK Jazz.</h4>
+                            <p class="agenda-description">Plongez au cœur de la rivalité créative qui a sculpté la rumba
+                                moderne. D'un côté, la perfection mélodique de Tabu Ley Rochereau et Docteur Nico ; de
+                                l'autre, la puissance rythmique et les textes engagés de Franco Luambo Makiadi. Nous
+                                analysons comment ces deux écoles ont structuré la musique congolaise, introduisant le
+                                "Seben" et électrifiant les guitares pour une transe de plus en plus irrésistible.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://www.mwindacongo.com/uploads/actualites/1754558821_rdc-vers-lorganisation-effective-dun-dialogue-national-inclusif-sous-la-houlette-de-kinshasa.jpg"
+                                    class="speaker-avatar" alt="dialogue">
+                                <span class="speaker-name">Animé par Hon Eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-europe me-1"></i>
+                                    indépendance</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mardi-cards">
+                    <div class="agenda-card floating-card delay-1">
+                        <div class="agenda-date">
+                            <div class="agenda-day">16</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MARDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h30 - 21h30</span>
+                            <span class="agenda-badge">Age d'or</span>
+                            <h4 class="agenda-title">Le Zaïre et l'authenticité culturelle</h4>
+                            <p class="agenda-description">Sous l'ère Mobutu, la musique est mise au service de la
+                                politique d'"Authenticité". Les orchestres s'agrandissent, les spectacles deviennent
+                                grandioses comme lors du festival "Zaïre 74". Nous décryptons comment cette période a
+                                favorisé l'éclosion de grands ensembles musicaux et comment les artistes ont dû naviguer
+                                entre louanges politiques et créativité débordante pour maintenir l'excellence du son
+                                zaïrois.</p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNYdl92hE3Frnl44X_W9SvnP_mBCTNgDtkug&s"
+                                    class="speaker-avatar" alt="culture">
+                                <span class="speaker-name">Animé par Hon. eliezer</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-europe me-1"></i> Musique </span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Mercredi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h30</span>
+                            <span class="agenda-badge agenda-live">Revoltion</span>
+                            <h4 class="agenda-title">La Révolution Clan Langa Langa et le Ndombolo (1980 - 1999)</h4>
+
+                            <p class="agenda-description">La jeunesse prend le pouvoir avec Zaïko Langa Langa. À la fin
+                                des années 70 et durant les années 80, une nouvelle génération bouscule les codes. Fini
+                                les sections cuivres imposantes, place à l'énergie brute de la jeunesse. Nous explorons
+                                la révolution Zaïko, où l'absence de vents est compensée par un jeu de guitare
+                                frénétique et l'invention de nouvelles danses qui allaient conquérir les boîtes de nuit
+                                du monde entier.
+                            </p>
+
+                            <div class="agenda-speaker">
+                                <img src="https://photos.radiookapi.net/picture/20240722064111094423_WhatsApp_Image_2024-07-21_at_21.55.54_1.jpeg?imgmax=1200"
+                                    class="speaker-avatar" alt="eliezer">
+                                <span class="speaker-name">Animé par son excellence </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-americas me-1"></i>Revoltion</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h40 - 22h40</span>
+                            <span class="agenda-badge agenda-live">Revoltion</span>
+                            <h4 class="agenda-title">Papa Wemba et l'éclosion de la SAPE</h4>
+                            <p class="agenda-description">Cette émission rend hommage au "Vieux Bokul", qui a hissé la
+                                musique au rang d'art total en y associant l'élégance vestimentaire suprême. Nous
+                                analysons comment Viva La Musica a fusionné les rythmes du village (Molokaï) avec une
+                                esthétique urbaine internationale, faisant de Papa Wemba l'ambassadeur d'une culture
+                                congolaise fière, sophistiquée et exportable partout.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR5EKn_vrjWGHWT2YJeFqd9zJwbQdMydEQsA&s"
+                                    class="speaker-avatar" alt="ntambwe">
+                                <span class="speaker-name">Animé par meya</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-americas me-1"></i>
+                                    Revolution</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="mercredi-cards">
+                    <div class="agenda-card floating-card delay-2">
+                        <div class="agenda-date">
+                            <div class="agenda-day">17</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">MERCREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h50 - 23h50</span>
+                            <span class="agenda-badge agenda-live">Ndombolo</span>
+                            <h4 class="agenda-title">L'explosion du Ndombolo et la conquête de l'Europe </h4>
+                            <p class="agenda-description">
+                                Les années 90 marquent l'ère des grands animateurs et des chorégraphies explosives. De
+                                Wenge Musica à Quartier Latin de Koffi Olomidé, le rythme s'accélère. Nous décryptons ce
+                                phénomène qui a vu les artistes congolais remplir les plus grandes salles européennes,
+                                imposant le Ndombolo comme la bande-son incontournable de toutes les fêtes africaines de
+                                la fin du millénaire.
+                            </p>
+
+
+
+
+                            <div class="agenda-speaker">
+                                <img src="https://prod.cdn-medias.jeuneafrique.com/cdn-cgi/image/q=auto,f=auto,metadata=none,width=1280,height=720,fit=cover/https://prod.cdn-medias.jeuneafrique.com/medias/2023/12/22/jad20231222-decryptage-rdc-est-crise-securitaire.jpg"
+                                    class="speaker-avatar" alt="natmbwe">
+                                <span class="speaker-name">Animé par meya</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-globe-americas me-1"></i> Ndombolo</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Jeudi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>20h00 - 21h00</span>
+                            <span class="agenda-badge agenda-exclusive">Leaders</span>
+                            <h4 class="agenda-title">L'Ère des Leaders et la Mondialisation 2000 - 2019 </h4>
+                            <p class="agenda-description">
+                                Le règne des "Grands Prêtres". Au tournant des années 2000, la scène est dominée par des
+                                figures charismatiques comme Koffi Olomidé, JB Mpiana et Werrason. Cette émission
+                                analyse les guerres de leadership qui ont passionné les mélomanes, créant une dynamique
+                                de compétition acharnée. Nous revenons sur les concerts historiques au Stade des Martyrs
+                                qui ont prouvé que la musique restait le seul ciment capable d'unir un pays souvent
+                                secoué par les crises.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1APplVFsd3hMbFft5dnhMSjuLVBIfHgGUAQ&s"
+                                    class="speaker-avatar" alt="ntambwe">
+                                <span class="speaker-name">Animé par Pierre Martin</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i> leaders</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>21h00 - 22h00</span>
+                            <span class="agenda-badge agenda-exclusive">Leaders</span>
+                            <h4 class="agenda-title">La Rumba-Love et l'influence de la Diaspora</h4>
+                            <p class="agenda-description">Avec l'essor de la diaspora en Europe et en Amérique, le son
+                                congolais se lisse et s'internationalise. On voit apparaître une rumba plus romantique,
+                                portée par des voix de velours comme celle de Ferré Gola. Nous explorons comment la
+                                distance géographique a paradoxalement renforcé le lien entre les artistes et leur terre
+                                d'origine, la musique devenant le pont principal entre Kinshasa et le reste du monde.
+
+
+                            </p>
+
+
+
+
+                            <div class="agenda-speaker">
+                                <img src="https://i.ytimg.com/vi/LZtiwF_Lies/maxresdefault.jpg" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Meya osee</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i> leaders</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="jeudi-cards">
+                    <div class="agenda-card floating-card delay-3">
+                        <div class="agenda-date">
+                            <div class="agenda-day">18</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">JEUDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h00 - 23h00</span>
+                            <span class="agenda-badge agenda-exclusive">leaders</span>
+                            <h4 class="agenda-title">Fally Ipupa et l'ouverture sur la Pop Africaine</h4>
+                            <p class="agenda-description"> L'ascension de "Dicap la Merveille" marque un tournant
+                                décisif. En mélangeant la rumba traditionnelle avec des sonorités R&B et Afro-beat, il
+                                ouvre une nouvelle voie. Nous décryptons comment cette stratégie a permis à la musique
+                                congolaise de rester compétitive face à la montée en puissance de la musique nigériane,
+                                en collaborant avec des stars internationales tout en gardant l'âme du Lingala.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://i.redd.it/jp2afdxvcyae1.png" class="speaker-avatar"
+                                    alt="Pierre Martin">
+                                <span class="speaker-name">Animé par Pierre Martin</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-chart-bar me-1"></i>Leaders</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Vendredi (caché par défaut) -->
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>19h00 - 21h00</span>
+                            <span class="agenda-badge agenda-live">Actualité Musical</span>
+                            <h4 class="agenda-title"> Le Congo en 2026 : Entre Patrimoine et Futur</h4>
+                            <p class="agenda-description">
+                                <b> L'héritage de l'UNESCO et la Rumba 2.0. </b>
+                                Depuis sa reconnaissance par l'UNESCO en 2021, la Rumba a acquis un nouveau statut. En
+                                ce début d'année 2026, nous observons un retour aux sources : les jeunes artistes
+                                réintègrent des instruments traditionnels et des textes plus profonds. Cette émission
+                                fait le point sur la préservation de notre patrimoine sonore et sur les initiatives de
+                                numérisation de nos archives musicales pour ne rien perdre de notre génie passé.
+
+                            </p>
+
+
+
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlbD-N2FH9CYPOdBX77rk86oiWQO_8-F9HxA&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Arsen </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i> Actualité</span>
+                                <a href="rendez-vous.html" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>19h00 - 21h00</span>
+                            <span class="agenda-badge agenda-live">Actualité Musical</span>
+                            <h4 class="agenda-title">La scène urbaine de Kinshasa : Le renouveau.</h4>
+                            <p class="agenda-description">
+                                Au-delà des têtes d'affiche, une scène alternative bouillonne en 2026. Du "Moanda-Beat"
+                                au rap kinois engagé, nous donnons la parole à cette jeunesse qui utilise la musique
+                                pour raconter les réalités sociales de 2026. Découvrez les nouveaux visages qui, depuis
+                                les quartiers populaires, inventent des rythmes hybrides et digitaux qui seront les
+                                classiques de demain.
+
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://deskeco.com/sites/default/files/styles/1024x578/public/2019-10/okapi.jpg?itok=wx4F52V4"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par Sophie </span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i> Actualité</span>
+                                <a href="login.html" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-lg-4 agenda-day-cards d-none" id="vendredi-cards">
+                    <div class="agenda-card highlight floating-card delay-4">
+                        <div class="agenda-date">
+                            <div class="agenda-day">19</div>
+                            <div class="agenda-month">JANVIER</div>
+                            <div class="agenda-weekday">VENDREDI</div>
+                        </div>
+                        <div class="agenda-content">
+                            <span class="agenda-time"><i class="fas fa-clock me-1"></i>22h00 - 23h00</span>
+                            <span class="agenda-badge agenda-live">Actualité Musical </span>
+                            <h4 class="agenda-title">Le Congo, épicentre mondial de la créativité.</h4>
+                            <p class="agenda-description">
+                                Pour conclure cette semaine, nous débattons de l'influence durable de notre musique sur
+                                la culture mondiale. En 2026, la RDC n'est plus seulement une réserve de minerais, c'est
+                                une puissance "soft power". Nous analysons comment la musique est devenue notre
+                                meilleure ambassadrice, transformant chaque défi national en une œuvre d'art qui
+                                continue de faire danser et réfléchir la planète entière.
+                            </p>
+                            <div class="agenda-speaker">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWrRLIpv3X5A40dKJPByWo1H3jBUJp00y4Pg&s"
+                                    class="speaker-avatar" alt="Sophie Laurent">
+                                <span class="speaker-name">Animé par osee</span>
+                            </div>
+                            <div class="agenda-meta">
+                                <span class="agenda-category"><i class="fas fa-users me-1"></i>Actualité</span>
+                                <a href="#" class="btn btn-sm btn-elegant">Réserver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bouton pour voir tout l'agenda -->
+            <div class="text-center mt-5">
+                <button id="showAllAgenda" class="btn btn-elegant px-5"><i class="fas fa-calendar-alt me-2"></i>Voir
+                    l'agenda complet de la semaine</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Navigation rapide -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Replay</a></li>
+                        <li><a href="login.html"><i class="fas fa-chevron-right me-2"></i>Mon compte</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Plan du site</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope me-3"></i>tokomiwapi@gmail.com</li>
+                        <li><i class="fas fa-phone me-3"></i> +21655550359</li>
+                        <li><i class="fas fa-headset me-3"></i> Support technique</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm mt-3">
+                        <i class="fas fa-comment-dots me-2"></i>Formulaire de contact
+                    </a>
+                </div>
+
+                <!-- Mentions légales -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Mentions légales</a></li>
+                        <li><a href="#"><i class="fas fa-universal-access me-2"></i>Accessibilité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                    <div class="app-download mt-4">
+                        <p class="mb-2">Téléchargez notre app</p>
+                        <div class="d-flex">
+                            <a href="#" class="btn btn-dark btn-sm me-2">
+                                <i class="fab fa-apple me-1"></i> App Store
+                            </a>
+                            <a href="#" class="btn btn-dark btn-sm">
+                                <i class="fab fa-google-play me-1"></i> Play Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Footer bottom -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3"></i>
+                        <div>
+                            <div class="brand-text">Tokomi <span class="highlight">Wapi</span>TV</div>
+                            <p class="footer-copyright mb-0">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="language-selector mt-3 mt-md-0">
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option selected>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>العربية</option>
+                        </select>
+                        <button class="btn btn-link btn-sm text-light" id="backToTop">
+                            <i class="fas fa-arrow-up me-1"></i>Retour en haut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="programme.js"></script>
+
+</body>
+
+</html>

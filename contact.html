@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Support | TOKOMI WAPI TV</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS (pour la carte) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- CSS Personnalisé -->
+    <link rel="stylesheet" href="contact.login.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation --><nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="index.html">
+      <i class="fas fa-play-circle me-2"></i>
+      <span class="brand-text">TOKOMI<span class="highlight"> <b>Wapi</b></span> <b>TV</b></span>
+    </a>
+
+    <!-- Bouton hamburger (mobile) -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-center">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="replay.html">Replay</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="actualite.html">Actualités</a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="login.html">
+            <i class="fas fa-user-circle fs-5"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+    <!-- En-tête Hero -->
+    <header class="contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Nous sommes là pour vous</h1>
+                <p class="hero-subtitle">
+                    Besoin d'aide ? Une question ? Notre équipe est disponible pour vous accompagner.
+                </p>
+              
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Principale -->
+    <main class="contact-main">
+        <div class="container">
+            <div class="row">
+                <!-- Colonne de gauche : Formulaire et Support -->
+                <div class="col-lg-8">
+                    <!-- Formulaire de Contact -->
+                    <section class="contact-form-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-envelope me-3"></i>Envoyez-nous un message</h2>
+                            <p>Remplissez ce formulaire et nous vous répondrons dans les plus brefs délais</p>
+                        </div>
+                        
+                        <form id="contactForm" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-group">
+                                        <label for="firstName" class="form-label">
+                                            <i class="fas fa-user me-2"></i>Prénom
+                                        </label>
+                                        <input type="text" 
+                                               class="form-control" 
+                                               id="firstName" 
+                                               required
+                                               placeholder="Votre prénom">
+                                        <div class="invalid-feedback">
+                                            Veuillez entrer votre prénom.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-group">
+                                        <label for="lastName" class="form-label">
+                                            <i class="fas fa-user me-2"></i>Nom
+                                        </label>
+                                        <input type="text" 
+                                               class="form-control" 
+                                               id="lastName" 
+                                               required
+                                               placeholder="Votre nom">
+                                        <div class="invalid-feedback">
+                                            Veuillez entrer votre nom.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">
+                                            <i class="fas fa-envelope me-2"></i>Email
+                                        </label>
+                                        <input type="email" 
+                                               class="form-control" 
+                                               id="email" 
+                                               required
+                                               placeholder="oseedoro@gmail.com">
+                                        <div class="invalid-feedback">
+                                            Veuillez entrer une adresse email valide.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">
+                                            <i class="fas fa-phone me-2"></i>Téléphone (optionnel)
+                                        </label>
+                                        <input type="tel" 
+                                               class="form-control" 
+                                               id="phone"
+                                               placeholder="+21655550359">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">
+                                        <i class="fas fa-tag me-2"></i>Sujet
+                                    </label>
+                                    <select class="form-select" id="subject" required>
+                                        <option value="" selected disabled>Sélectionnez un sujet</option>
+                                        <option value="technical">Support technique</option>
+                                        <option value="billing">Facturation et abonnement</option>
+                                        <option value="content">Contenu et programmes</option>
+                                        <option value="partnership">Partenariats et collaborations</option>
+                                        <option value="other">Autre demande</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Veuillez sélectionner un sujet.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="message" class="form-label">
+                                        <i class="fas fa-comment-dots me-2"></i>Message
+                                    </label>
+                                    <textarea class="form-control" 
+                                              id="message" 
+                                              rows="6" 
+                                              required
+                                              placeholder="Décrivez votre demande en détail..."></textarea>
+                                    <div class="invalid-feedback">
+                                        Veuillez entrer votre message.
+                                    </div>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Maximum 2000 caractères. <span id="charCount">0/2000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" 
+                                           type="checkbox" 
+                                           id="newsletter" 
+                                           checked>
+                                    <label class="form-check-label" for="newsletter">
+                                        Je souhaite recevoir les actualités et offres spéciales de StreamLiveTV
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-3 d-md-flex">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>
+                                    Envoyer le message
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-redo me-2"></i>
+                                    Réinitialiser
+                                </button>
+                            </div>
+                            
+                            <div class="form-footer mt-4">
+                                <p class="text-muted small">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Vos données sont protégées et ne seront jamais partagées avec des tiers.
+                                </p>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Section Contact Direct -->
+                    <section class="direct-contact-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-headset me-3"></i>Contact Direct</h2>
+                            <p>Nos équipes sont disponibles pour vous aider</p>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="contact-card">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope-open-text"></i>
+                                    </div>
+                                    <h4>Email de support</h4>
+                                    <p>Envoyez-nous un email détaillé</p>
+                                    <div class="contact-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-clock"></i>
+                                            <span>Réponse sous 2 heures</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-paperclip"></i>
+                                            <span>Pièces jointes acceptées</span>
+                                        </div>
+                                    </div>
+                                    <a href="tokomiwapi@gmail.com" class="btn btn-outline-primary w-100 mt-3">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        tokomiwapi@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="contact-card">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <h4>Téléphone</h4>
+                                    <p>Appelez-nous directement</p>
+                                    <div class="contact-info">
+                                        <div class="info-item">
+                                            <i class="fas fa-clock"></i>
+                                            <span>Lun-Ven: 9h-18h</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <i class="fas fa-user-headset"></i>
+                                            <span>Conseillers dédiés</span>
+                                        </div>
+                                    </div>
+                                    <a href="tel:+33123456789" class="btn btn-outline-primary w-100 mt-3">
+                                        <i class="fas fa-phone me-2"></i>
+                                        +21655550359
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Colonne de droite : Coordonnées et Carte -->
+                <div class="col-lg-4">
+                    <!-- Coordonnées -->
+                    <section class="contact-info-section">
+                        <div class="section-header">
+                            <h2><i class="fas fa-map-marker-alt me-3"></i>Nos coordonnées</h2>
+                            <p>Retrouvez-nous à notre siège social</p>
+                        </div>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                </div>
+                                <div class="contact-content">
+                                    <h5>Adresse</h5>
+                                    <p>Boulevard Lumumba n°45<br>75008 Kinshasa-RDC</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div class="contact-content">
+                                    <h5>Téléphone</h5>
+                                    <p>+21655550359<br>Lundi au Vendredi, 9h-18h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-content">
+                                    <h5>Email</h5>
+                                    <p>tokomiwapi@gmail.com<br>tokomiwapi@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="contact-content">
+                                    <h5>Horaires</h5>
+                                    <p>Lundi - Vendredi: 9h00 - 18h00<br>Samedi: 10h00 - 16h00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Carte de localisation -->
+                        <div class="map-section mt-5">
+                            <div class="map-header">
+                                <h5><i class="fas fa-location-dot me-2"></i>Localisation</h5>
+                                <button class="btn btn-sm btn-outline-primary" id="getDirectionsBtn">
+                                    <i class="fas fa-directions me-1"></i>Itinéraire
+                                </button>
+                            </div>
+                            <div id="map"></div>
+                        </div>
+                        
+                        <!-- Réseaux sociaux -->
+                        <div class="social-section mt-5">
+                            <h5><i class="fas fa-share-alt me-2"></i>Suivez-nous</h5>
+                            <div class="social-links">
+                                <a href="#" class="social-link facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="social-link twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="social-link instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="social-link linkedin">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="social-link youtube">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- FAQ Rapide -->
+                        <div class="faq-section mt-5">
+                            <h5><i class="fas fa-question-circle me-2"></i>Questions fréquentes</h5>
+                            <div class="accordion" id="faqAccordion">
+                                <div class="accordion-item">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                            Comment résilier mon abonnement ?
+                                        </button>
+                                    </h6>
+                                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Vous pouvez résilier votre abonnement à tout moment depuis votre espace personnel dans la section "Mon abonnement".
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                            Problème de lecture vidéo ?
+                                        </button>
+                                    </h6>
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Vérifiez votre connexion internet et actualisez la page. Si le problème persiste, contactez notre support technique.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="accordion-item">
+                                    <h6 class="accordion-header">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                            Comment signaler un contenu inapproprié ?
+                                        </button>
+                                    </h6>
+                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                        <div class="accordion-body">
+                                            Utilisez le bouton "Signaler" disponible sous chaque vidéo ou contactez directement notre modération.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-link mt-2">
+                                <i class="fas fa-external-link-alt me-1"></i>Voir toutes les FAQ
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+     
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Navigation rapide -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Navigation rapide</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Tous les programmes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Direct</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Replay</a></li>
+                        <li><a href="login.html"><i class="fas fa-chevron-right me-2"></i>Mon compte</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>Plan du site</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Contact & Support</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope me-3"></i>tokomiwapi@gmail.com</li>
+                        <li><i class="fas fa-phone me-3"></i> +21655550359</li>
+                        <li><i class="fas fa-headset me-3"></i> Support technique</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-outline-light btn-sm mt-3">
+                        <i class="fas fa-comment-dots me-2"></i>Formulaire de contact
+                    </a>
+                </div>
+
+                <!-- Mentions légales -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Mentions légales</h5>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-gavel me-2"></i>Conditions d'utilisation</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Politique de confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-cookie me-2"></i>Gestion des cookies</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Mentions légales</a></li>
+                        <li><a href="#"><i class="fas fa-universal-access me-2"></i>Accessibilité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Réseaux sociaux -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Suivez-nous</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                    <div class="app-download mt-4">
+                        <p class="mb-2">Téléchargez notre app</p>
+                        <div class="d-flex">
+                            <a href="#" class="btn btn-dark btn-sm me-2">
+                                <i class="fab fa-apple me-1"></i> App Store
+                            </a>
+                            <a href="#" class="btn btn-dark btn-sm">
+                                <i class="fab fa-google-play me-1"></i> Play Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Footer bottom -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-satellite-dish fa-2x me-3"></i>
+                        <div>
+                            <div class="brand-text">Tokomi <span class="highlight">Wapi</span>TV</div>
+                            <p class="footer-copyright mb-0">© 2024 Tous droits réservés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="language-selector mt-3 mt-md-0">
+                        <select class="form-select form-select-sm d-inline-block w-auto">
+                            <option selected>Français</option>
+                            <option>English</option>
+                            <option>Español</option>
+                            <option>العربية</option>
+                        </select>
+                        <button class="btn btn-link btn-sm text-light" id="backToTop">
+                            <i class="fas fa-arrow-up me-1"></i>Retour en haut
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+ 
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JS (pour la carte) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Script Personnalisé -->
+    <script src="contact.js"></script>
+</body>
+</html>

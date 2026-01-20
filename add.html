@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une Actualité - Tokomi Wapi TV</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2575fc;
+            --primary-dark: #1a5fd8;
+            --secondary: #6a11cb;
+            --success: #38a169;
+            --warning: #ed8936;
+            --danger: #e53e3e;
+            --light-gray: #f7fafc;
+            --dark: #1a365d;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2f8 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+        }
+
+        .brand-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .brand-text .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Container Principal */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header de la page */
+        .page-header {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border-left: 5px solid var(--primary);
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Conteneur du formulaire */
+        .form-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 3rem;
+        }
+
+        /* Sections du formulaire */
+        .form-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* Styles des champs de formulaire */
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-control, .form-select, .form-file {
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light-gray);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.1);
+            background: white;
+        }
+
+        .form-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Compteur de caractères */
+        .char-counter {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .char-counter.warning {
+            color: var(--warning);
+        }
+
+        .char-counter.danger {
+            color: var(--danger);
+        }
+
+        /* Aperçu de l'image */
+        .image-preview-container {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius);
+            min-height: 250px;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .image-preview-container:hover {
+            border-color: var(--primary);
+        }
+
+        .preview-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 2rem;
+        }
+
+        .preview-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+        }
+
+        /* Boutons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 117, 252, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 117, 252, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #2f855a);
+            color: white;
+            box-shadow: 0 4px 15px rgba(56, 161, 105, 0.2);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(56, 161, 105, 0.3);
+        }
+
+        /* Alerte de succès */
+        .alert-success {
+            background: linear-gradient(135deg, rgba(56, 161, 105, 0.1), rgba(72, 187, 120, 0.1));
+            border: 2px solid rgba(56, 161, 105, 0.3);
+            border-left: 5px solid var(--success);
+            color: var(--dark);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        /* Statut badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-badge.draft {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning);
+        }
+
+        .status-badge.published {
+            background: rgba(56, 161, 105, 0.1);
+            color: var(--success);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+
+            .page-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 1.5rem 1rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .form-container {
+                padding: 1.5rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /* Toolbar d'édition */
+        .editor-toolbar {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: var(--radius) var(--radius) 0 0;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .editor-toolbar button {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .editor-toolbar button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-satellite-dish me-2"></i>
+                <span class="brand-text">TOKOMI<span class="highlight">WAPI</span>TV</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="status-badge draft me-3">
+                    <i class="fas fa-save"></i> Brouillon
+                </span>
+                <a href="actualite.html" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i> Retour aux actualités
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <div class="main-container">
+        <!-- Header de la page -->
+        <div class="page-header">
+            <h1 class="page-title">Ajouter une Nouvelle Actualité</h1>
+            <p class="page-subtitle">Créez et publiez des actualités captivantes pour votre audience. Remplissez tous les champs requis ci-dessous.</p>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="form-container">
+            <form id="newsForm">
+                <!-- Section 1 : Informations de base -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-info-circle"></i> Informations de base
+                    </h3>
+                    
+                    <div class="row">
+                        <div class="col-md-8 mb-4">
+                            <label for="newsTitle" class="form-label">
+                                <i class="fas fa-heading"></i> Titre de l'actualité *
+                            </label>
+                            <input type="text" id="newsTitle" class="form-control" 
+                                   placeholder="Entrez un titre accrocheur et descriptif" 
+                                   maxlength="120" required>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <div class="form-text">Un bon titre attire l'attention des lecteurs</div>
+                                <div class="char-counter">
+                                    <span id="titleCounter">0</span>/120
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <label for="newsCategory" class="form-label">
+                                <i class="fas fa-tag"></i> Catégorie *
+                            </label>
+                            <select id="newsCategory" class="form-select" required>
+                                <option value="">Sélectionnez une catégorie</option>
+                                <option value="politique">Politique</option>
+                                <option value="economie">Économie</option>
+                                <option value="culture">Culture</option>
+                                <option value="technologie">Technologie</option>
+                                <option value="sport">Sport</option>
+                                <option value="musique">Musique</option>
+                                <option value="sante">Santé</option>
+                                <option value="education">Éducation</option>
+                                <option value="international">International</option>
+                                <option value="environnement">Environnement</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="newsExcerpt" class="form-label">
+                            <i class="fas fa-align-left"></i> Description courte *
+                        </label>
+                        <textarea id="newsExcerpt" class="form-control" rows="3"
+                                  placeholder="Brève description qui apparaîtra sur les cartes d'actualité (max 250 caractères)"
+                                  maxlength="250" required></textarea>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <div class="form-text">Cette description sera visible dans la liste des articles</div>
+                            <div class="char-counter">
+                                <span id="excerptCounter">0</span>/250
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 : Contenu détaillé -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-file-alt"></i> Contenu détaillé
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-edit"></i> Contenu complet *
+                        </label>
+                        <div class="editor-toolbar">
+                            <button type="button" onclick="formatText('bold')" title="Gras">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button type="button" onclick="formatText('italic')" title="Italique">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button type="button" onclick="formatText('underline')" title="Souligné">
+                                <i class="fas fa-underline"></i>
+                            </button>
+                            <button type="button" onclick="insertLink()" title="Lien">
+                                <i class="fas fa-link"></i>
+                            </button>
+                            <button type="button" onclick="insertList('ul')" title="Liste à puces">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                            <button type="button" onclick="insertList('ol')" title="Liste numérotée">
+                                <i class="fas fa-list-ol"></i>
+                            </button>
+                        </div>
+                        <textarea id="newsContent" class="form-control" rows="12"
+                                  placeholder="Rédigez votre article ici... Vous pouvez utiliser des paragraphes, des titres, des listes, etc."
+                                  required></textarea>
+                        <div class="form-text mt-2">
+                            Vous pouvez utiliser le HTML de base pour la mise en forme (p, h1-h6, ul, ol, li, strong, em, a, img)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 : Images et médias -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-images"></i> Images et médias
+                    </h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="mainImage" class="form-label">
+                                <i class="fas fa-camera"></i> Image principale *
+                            </label>
+                            <input type="url" id="mainImage" class="form-control" 
+                                   placeholder="https://exemple.com/image.jpg"
+                                   pattern="https?://.+" required>
+                            <div class="form-text">URL d'une image HD (format paysage recommandé)</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label for="imageCredit" class="form-label">
+                                <i class="fas fa-copyright"></i> Crédit photo
+                            </label>
+                            <input type="text" id="imageCredit" class="form-control" 
+                                   placeholder="Photographe / Source de l'image">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-eye"></i> Aperçu de l'image
+                        </label>
+                        <div class="image-preview-container">
+                            <div id="imagePreview" class="image-preview">
+                                <div class="preview-placeholder">
+                                    <i class="fas fa-image"></i>
+                                    <p class="mt-2">Aperçu de l'image principale</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4 : Métadonnées -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-cog"></i> Métadonnées
+                    </h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="newsAuthor" class="form-label">
+                                <i class="fas fa-user-edit"></i> Auteur *
+                            </label>
+                            <input type="text" id="newsAuthor" class="form-control" 
+                                   placeholder="Nom complet de l'auteur" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label for="publishDate" class="form-label">
+                                <i class="fas fa-calendar-alt"></i> Date de publication *
+                            </label>
+                            <input type="datetime-local" id="publishDate" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="newsTags" class="form-label">
+                                <i class="fas fa-tags"></i> Mots-clés
+                            </label>
+                            <input type="text" id="newsTags" class="form-control" 
+                                   placeholder="tag1, tag2, tag3...">
+                            <div class="form-text">Séparez les mots-clés par des virgules</div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <label for="newsStatus" class="form-label">
+                                <i class="fas fa-cloud-upload-alt"></i> Statut
+                            </label>
+                            <select id="newsStatus" class="form-select">
+                                <option value="draft">Brouillon</option>
+                                <option value="published">Publié immédiatement</option>
+                                <option value="scheduled">Planifié</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="scheduleSection" class="mb-4" style="display: none;">
+                        <label for="scheduleTime" class="form-label">
+                            <i class="fas fa-clock"></i> Heure de publication planifiée
+                        </label>
+                        <input type="datetime-local" id="scheduleTime" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="d-flex flex-wrap justify-content-between gap-3">
+                    <button type="button" id="previewBtn" class="btn btn-outline-primary flex-fill">
+                        <i class="fas fa-eye me-2"></i> Aperçu
+                    </button>
+                    <button type="button" id="saveDraftBtn" class="btn btn-outline-primary flex-fill">
+                        <i class="fas fa-save me-2"></i> Enregistrer le brouillon
+                    </button>
+                    <button type="submit" class="btn btn-success flex-fill">
+                        <i class="fas fa-paper-plane me-2"></i> Publier l'actualité
+                    </button>
+                </div>
+            </form>
+
+            <!-- Message de succès -->
+            <div id="successAlert" class="alert-success">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-check-circle fa-2x me-3"></i>
+                    <div>
+                        <h4 class="mb-1">Actualité publiée avec succès !</h4>
+                        <p class="mb-0">Votre article a été ajouté à la liste des actualités. Vous pouvez le visualiser sur la page principale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal d'aperçu -->
+    <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Aperçu de l'article</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="previewContent"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuration initiale
+            initializeForm();
+            setupEventListeners();
+            
+            // Date par défaut
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            document.getElementById('publishDate').value = now.toISOString().slice(0, 16);
+        });
+
+        // Fonctions d'initialisation
+        function initializeForm() {
+            // Compteurs de caractères
+            updateCounters();
+            
+            // Mise à jour du statut
+            updateStatusBadge();
+        }
+
+        function setupEventListeners() {
+            // Écouteurs pour les champs
+            document.getElementById('newsTitle').addEventListener('input', function() {
+                updateCounter('titleCounter', this.value.length, 120);
+            });
+
+            document.getElementById('newsExcerpt').addEventListener('input', function() {
+                updateCounter('excerptCounter', this.value.length, 250);
+            });
+
+            document.getElementById('mainImage').addEventListener('input', updateImagePreview);
+
+            document.getElementById('newsStatus').addEventListener('change', function() {
+                updateStatusBadge();
+                if (this.value === 'scheduled') {
+                    document.getElementById('scheduleSection').style.display = 'block';
+                } else {
+                    document.getElementById('scheduleSection').style.display = 'none';
+                }
+            });
+
+            // Bouton d'aperçu
+            document.getElementById('previewBtn').addEventListener('click', showPreview);
+
+            // Bouton de sauvegarde de brouillon
+            document.getElementById('saveDraftBtn').addEventListener('click', saveAsDraft);
+
+            // Soumission du formulaire
+            document.getElementById('newsForm').addEventListener('submit', handleSubmit);
+        }
+
+        // Fonctions utilitaires
+        function updateCounter(elementId, count, max) {
+            const element = document.getElementById(elementId);
+            element.textContent = count;
+            
+            const counter = element.parentElement;
+            counter.classList.remove('warning', 'danger');
+            
+            if (count > max * 0.8) {
+                counter.classList.add('warning');
+            }
+            if (count > max) {
+                counter.classList.add('danger');
+            }
+        }
+
+        function updateCounters() {
+            updateCounter('titleCounter', document.getElementById('newsTitle').value.length, 120);
+            updateCounter('excerptCounter', document.getElementById('newsExcerpt').value.length, 250);
+        }
+
+        function updateImagePreview() {
+            const url = document.getElementById('mainImage').value.trim();
+            const preview = document.getElementById('imagePreview');
+            
+            if (url) {
+                const img = document.createElement('img');
+                img.src = url;
+                img.onerror = () => {
+                    preview.innerHTML = '<div class="preview-placeholder"><i class="fas fa-exclamation-triangle"></i><p>Image non trouvée</p></div>';
+                };
+                preview.innerHTML = '';
+                preview.appendChild(img);
+            } else {
+                preview.innerHTML = '<div class="preview-placeholder"><i class="fas fa-image"></i><p>Aperçu de l\'image principale</p></div>';
+            }
+        }
+
+        function updateStatusBadge() {
+            const status = document.getElementById('newsStatus').value;
+            const badge = document.querySelector('.status-badge');
+            const icon = badge.querySelector('i');
+            
+            if (status === 'published') {
+                badge.className = 'status-badge published';
+                badge.innerHTML = '<i class="fas fa-check-circle"></i> Publié';
+            } else if (status === 'scheduled') {
+                badge.className = 'status-badge draft';
+                badge.innerHTML = '<i class="fas fa-clock"></i> Planifié';
+            } else {
+                badge.className = 'status-badge draft';
+                badge.innerHTML = '<i class="fas fa-save"></i> Brouillon';
+            }
+        }
+
+        // Fonctions d'édition de texte
+        function formatText(command) {
+            const textarea = document.getElementById('newsContent');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            
+            let formattedText = '';
+            switch(command) {
+                case 'bold':
+                    formattedText = `<strong>${selectedText}</strong>`;
+                    break;
+                case 'italic':
+                    formattedText = `<em>${selectedText}</em>`;
+                    break;
+                case 'underline':
+                    formattedText = `<u>${selectedText}</u>`;
+                    break;
+            }
+            
+            textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+            textarea.focus();
+            textarea.setSelectionRange(start + formattedText.length, start + formattedText.length);
+        }
+
+        function insertLink() {
+            const url = prompt('Entrez l\'URL du lien :', 'https://');
+            if (url) {
+                const text = prompt('Texte du lien :', 'Lien');
+                const link = `<a href="${url}" target="_blank">${text}</a>`;
+                insertAtCursor(link);
+            }
+        }
+
+        function insertList(type) {
+            const items = prompt('Entrez les éléments de la liste (séparés par des virgules) :', '');
+            if (items) {
+                const itemsArray = items.split(',').map(item => `<li>${item.trim()}</li>`).join('');
+                const list = type === 'ul' ? `<ul>${itemsArray}</ul>` : `<ol>${itemsArray}</ol>`;
+                insertAtCursor(list);
+            }
+        }
+
+        function insertAtCursor(text) {
+            const textarea = document.getElementById('newsContent');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            
+            textarea.value = textarea.value.substring(0, start) + text + textarea.value.substring(end);
+            textarea.focus();
+            textarea.setSelectionRange(start + text.length, start + text.length);
+        }
+
+        // Fonctions principales
+        function showPreview() {
+            if (!validateForm(true)) {
+                alert('Veuillez remplir tous les champs obligatoires (*) avant de prévisualiser.');
+                return;
+            }
+            
+            const previewHTML = generatePreview();
+            document.getElementById('previewContent').innerHTML = previewHTML;
+            
+            // Afficher le modal Bootstrap
+            const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+            previewModal.show();
+        }
+
+        function saveAsDraft() {
+            if (validateForm(false)) {
+                const formData = getFormData();
+                formData.status = 'draft';
+                formData.savedAt = new Date().toISOString();
+                
+                // Sauvegarde dans localStorage
+                localStorage.setItem('newsDraft', JSON.stringify(formData));
+                
+                alert('Brouillon enregistré avec succès !');
+                updateStatusBadge();
+            }
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            if (!validateForm(true)) {
+                alert('Veuillez corriger les erreurs dans le formulaire.');
+                return;
+            }
+            
+            const formData = getFormData();
+            
+            // Simulation d'envoi au serveur
+            console.log('Données à envoyer:', formData);
+            
+            // Enregistrer dans localStorage (pour simuler une base de données)
+            let allArticles = JSON.parse(localStorage.getItem('allArticles')) || [];
+            allArticles.push(formData);
+            localStorage.setItem('allArticles', JSON.stringify(allArticles));
+            
+            // Afficher le message de succès
+            document.getElementById('successAlert').style.display = 'block';
+            
+            // Réinitialiser le formulaire
+            setTimeout(() => {
+                e.target.reset();
+                document.getElementById('successAlert').style.display = 'none';
+                initializeForm();
+                updateImagePreview();
+                
+                // Réinitialiser la date
+                const now = new Date();
+                now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+                document.getElementById('publishDate').value = now.toISOString().slice(0, 16);
+                
+                // Mettre à jour le badge de statut
+                updateStatusBadge();
+                
+                alert('Actualité publiée avec succès ! Vous pouvez la voir sur la page des actualités.');
+            }, 3000);
+        }
+
+        // Fonctions de validation
+        function validateForm(showErrors = false) {
+            const fields = [
+                { id: 'newsTitle', name: 'Titre', required: true },
+                { id: 'newsExcerpt', name: 'Description courte', required: true },
+                { id: 'newsContent', name: 'Contenu détaillé', required: true },
+                { id: 'mainImage', name: 'Image principale', required: true },
+                { id: 'newsCategory', name: 'Catégorie', required: true },
+                { id: 'newsAuthor', name: 'Auteur', required: true },
+                { id: 'publishDate', name: 'Date de publication', required: true }
+            ];
+            
+            let isValid = true;
+            const errors = [];
+            
+            fields.forEach(field => {
+                const element = document.getElementById(field.id);
+                if (field.required && !element.value.trim()) {
+                    isValid = false;
+                    errors.push(`Le champ "${field.name}" est obligatoire`);
+                    element.classList.add('is-invalid');
+                } else {
+                    element.classList.remove('is-invalid');
+                }
+            });
+            
+            // Validation spécifique pour l'URL de l'image
+            const imageUrl = document.getElementById('mainImage').value;
+            if (imageUrl && !isValidUrl(imageUrl)) {
+                isValid = false;
+                errors.push('L\'URL de l\'image n\'est pas valide');
+                document.getElementById('mainImage').classList.add('is-invalid');
+            }
+            
+            if (showErrors && errors.length > 0) {
+                alert('Erreurs :\n' + errors.join('\n'));
+            }
+            
+            return isValid;
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Fonctions de génération
+        function getFormData() {
+            return {
+                id: Date.now(),
+                title: document.getElementById('newsTitle').value,
+                description: document.getElementById('newsExcerpt').value,
+                fullDescription: document.getElementById('newsContent').value,
+                date: formatDate(document.getElementById('publishDate').value),
+                category: document.getElementById('newsCategory').value,
+                author: document.getElementById('newsAuthor').value,
+                image: document.getElementById('mainImage').value,
+                imageCredit: document.getElementById('imageCredit').value,
+                tags: document.getElementById('newsTags').value.split(',').map(tag => tag.trim()).filter(tag => tag),
+                status: document.getElementById('newsStatus').value,
+                createdAt: new Date().toISOString()
+            };
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { 
+                weekday: 'long',
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return date.toLocaleDateString('fr-FR', options);
+        }
+
+        function generatePreview() {
+            const data = getFormData();
+            const categoryNames = {
+                'politique': 'Politique',
+                'economie': 'Économie',
+                'culture': 'Culture',
+                'technologie': 'Technologie',
+                'sport': 'Sport',
+                'musique': 'Musique',
+                'sante': 'Santé',
+                'education': 'Éducation',
+                'international': 'International',
+                'environnement': 'Environnement'
+            };
+            
+            return `
+                <article>
+                    <header class="mb-4">
+                        <div class="mb-3">
+                            <span class="badge bg-primary fs-6">${categoryNames[data.category] || 'Général'}</span>
+                            ${data.tags.map(tag => `<span class="badge bg-secondary ms-1">${tag}</span>`).join('')}
+                        </div>
+                        <h1 class="display-6 mb-3">${data.title}</h1>
+                        <div class="d-flex align-items-center text-muted mb-4">
+                            <div class="d-flex align-items-center me-4">
+                                <i class="fas fa-user me-2"></i>
+                                <span>${data.author}</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-calendar me-2"></i>
+                                <span>${data.date}</span>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <div class="mb-5">
+                        <img src="${data.image}" alt="${data.title}" class="img-fluid rounded mb-4" 
+                             style="max-height: 400px; object-fit: cover; width: 100%;">
+                        ${data.imageCredit ? `<p class="text-muted text-end"><small><i class="fas fa-camera"></i> ${data.imageCredit}</small></p>` : ''}
+                    </div>
+                    
+                    <div class="lead mb-5">
+                        <p>${data.description}</p>
+                    </div>
+                    
+                    <div class="article-content">
+                        ${data.fullDescription}
+                    </div>
+                </article>
+            `;
+        }
+
+        // Charger un brouillon sauvegardé s'il existe
+        window.addEventListener('load', function() {
+            const savedDraft = localStorage.getItem('newsDraft');
+            if (savedDraft) {
+                if (confirm('Un brouillon a été trouvé. Voulez-vous le charger ?')) {
+                    loadDraft(JSON.parse(savedDraft));
+                }
+            }
+        });
+
+        function loadDraft(draft) {
+            document.getElementById('newsTitle').value = draft.title || '';
+            document.getElementById('newsExcerpt').value = draft.description || '';
+            document.getElementById('newsContent').value = draft.fullDescription || '';
+            document.getElementById('newsCategory').value = draft.category || '';
+            document.getElementById('newsAuthor').value = draft.author || '';
+            document.getElementById('mainImage').value = draft.image || '';
+            document.getElementById('imageCredit').value = draft.imageCredit || '';
+            document.getElementById('newsTags').value = draft.tags ? draft.tags.join(', ') : '';
+            document.getElementById('newsStatus').value = draft.status || 'draft';
+            
+            if (draft.createdAt) {
+                const date = new Date(draft.createdAt);
+                date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+                document.getElementById('publishDate').value = date.toISOString().slice(0, 16);
+            }
+            
+            updateCounters();
+            updateImagePreview();
+            updateStatusBadge();
+            
+            if (draft.status === 'scheduled') {
+                document.getElementById('scheduleSection').style.display = 'block';
+                if (draft.scheduleTime) {
+                    const scheduleDate = new Date(draft.scheduleTime);
+                    scheduleDate.setMinutes(scheduleDate.getMinutes() - scheduleDate.getTimezoneOffset());
+                    document.getElementById('scheduleTime').value = scheduleDate.toISOString().slice(0, 16);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
